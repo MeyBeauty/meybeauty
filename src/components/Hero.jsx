@@ -1,5 +1,25 @@
 import { useEffect, useState } from 'react';
 
+const Sprig = () => (
+  <svg viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M32 77 C31 62 33 42 32 18"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+    />
+    <circle cx="32" cy="13" r="1.6" fill="currentColor" />
+    <g stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" fill="currentColor" fillOpacity="0.08">
+      <path d="M32 22 C26 20 20 14 18 6 C26 8 31 14 32 22 Z" />
+      <path d="M32 22 C38 20 44 14 46 6 C38 8 33 14 32 22 Z" />
+      <path d="M32 40 C25 38 15 32 11 24 C20 26 28 32 32 40 Z" />
+      <path d="M32 40 C39 38 49 32 53 24 C44 26 36 32 32 40 Z" />
+      <path d="M32 58 C25 56 16 50 12 42 C21 44 28 50 32 58 Z" />
+      <path d="M32 58 C39 56 48 50 52 42 C43 44 36 50 32 58 Z" />
+    </g>
+  </svg>
+);
+
 const SLIDES = [
  
   {
@@ -128,6 +148,10 @@ export default function Hero() {
 
       <div className="hero-col hero-center">
 
+        <span className="hero-ornament hero-ornament-top" aria-hidden="true">
+          <Sprig />
+        </span>
+
         <div className="hero-mobile-image">
           <img className="hero-photo" src={slide.leftImage} alt="Photo mise en avant" />
         </div>
@@ -156,6 +180,10 @@ export default function Hero() {
             ))}
           </div>
         </div>
+
+        <span className="hero-ornament hero-ornament-bottom" aria-hidden="true">
+          <Sprig />
+        </span>
       </div>
 
       <div className="hero-col hero-right">

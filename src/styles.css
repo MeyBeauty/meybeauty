@@ -907,6 +907,27 @@ a { text-decoration: none; color: inherit; }
   display: none;
 }
 
+.hero-ornament {
+  position: absolute;
+  left: 50%;
+  width: 54px;
+  color: rgba(107, 76, 53, 0.4);
+  pointer-events: none;
+}
+.hero-ornament svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-ornament-top {
+  top: 26px;
+  transform: translateX(-50%);
+}
+.hero-ornament-bottom {
+  bottom: 26px;
+  transform: translateX(-50%) rotate(180deg);
+}
+
 .hero-dots-area {
   position: relative;
   width: 100%;
@@ -7814,6 +7835,7 @@ a { text-decoration: none; color: inherit; }
     height: auto;
     padding: 18px 16px 42px;
   }
+  .hero-ornament { display: none; }
   .hero-mobile-image {
     display: block;
     width: 100%;
