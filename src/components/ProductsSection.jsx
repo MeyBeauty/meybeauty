@@ -47,6 +47,30 @@ export default function ProductsSection() {
   useEffect(() => {
     if (!isMobile) return;
     const grid = gridRef.current;
+    if (!grid) return;
+
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const first = cardRefs.current[0];
+        if (!first) return;
+        const step = first.offsetWidth + 16;
+        const idx = Math.round(grid.scrollLeft / step);
+        setActiveIndex(Math.max(0, Math.min(items.length - 1, idx)));
+      });
+    };
+
+    grid.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      grid.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [isMobile, items.length]);
+
+  useEffect(() => {
+    if (!isMobile) return;
+    const grid = gridRef.current;
     const el = cardRefs.current[activeIndex];
     if (!grid || !el) return;
 

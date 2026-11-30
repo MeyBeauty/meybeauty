@@ -42,7 +42,7 @@ export default function WishlistWidget() {
         aria-label={`Ouvrir les favoris (${count})`}
         onClick={() => setOpen(true)}
       >
-        <Heart size={20} fill="currentColor" />
+        <span className="wishlist-widget-label">Favoris</span>
         <span className="wishlist-widget-count">{count}</span>
       </button>
 
