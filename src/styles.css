@@ -983,20 +983,17 @@ a { text-decoration: none; color: inherit; }
 }
 
 .hero-ornament {
-  position: absolute;
-  left: 50%;
-  width: 54px;
-  color: rgba(107, 76, 53, 0.4);
+  display: flex;
+  justify-content: center;
+  width: 62px;
+  color: rgba(107, 76, 53, 0.55);
+  margin-bottom: 20px;
   pointer-events: none;
 }
 .hero-ornament svg {
   display: block;
   width: 100%;
   height: auto;
-}
-.hero-ornament-top {
-  top: 26px;
-  transform: translateX(-50%);
 }
 
 .hero-dots-area {

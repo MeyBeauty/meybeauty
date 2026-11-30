@@ -1,21 +1,12 @@
 import { useEffect, useState } from 'react';
 
-const Sprig = () => (
-  <svg viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M32 77 C31 62 33 42 32 18"
-      stroke="currentColor"
-      strokeWidth="1.4"
-      strokeLinecap="round"
-    />
-    <circle cx="32" cy="13" r="1.6" fill="currentColor" />
-    <g stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" fill="currentColor" fillOpacity="0.08">
-      <path d="M32 22 C26 20 20 14 18 6 C26 8 31 14 32 22 Z" />
-      <path d="M32 22 C38 20 44 14 46 6 C38 8 33 14 32 22 Z" />
-      <path d="M32 40 C25 38 15 32 11 24 C20 26 28 32 32 40 Z" />
-      <path d="M32 40 C39 38 49 32 53 24 C44 26 36 32 32 40 Z" />
-      <path d="M32 58 C25 56 16 50 12 42 C21 44 28 50 32 58 Z" />
-      <path d="M32 58 C39 56 48 50 52 42 C43 44 36 50 32 58 Z" />
+const ZenStones = () => (
+  <svg viewBox="0 0 90 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M9 52 C9 46.5 23 42.5 42 42.5 C61 42.5 75 46.5 75 52 C75 57.5 61 61.5 42 61.5 C23 61.5 9 57.5 9 52 Z" />
+      <path d="M24 39 C24 34.5 34 31.5 45.5 31.5 C57.5 31.5 67 34.5 67 39 C67 43.5 57.5 46.5 46 46.5 C34 46.5 24 43.5 24 39 Z" />
+      <path d="M26 26.5 C26 22.5 33 20 41.5 20 C50 20 57 22.5 57 26.5 C57 30.5 50 33 41.5 33 C33 33 26 30.5 26 26.5 Z" />
+      <path d="M33 15 C33 11.5 38 9.5 44 9.5 C50 9.5 55 11.5 55 15 C55 18.5 50 20.5 44 20.5 C38 20.5 33 18.5 33 15 Z" />
     </g>
   </svg>
 );
@@ -148,13 +139,13 @@ export default function Hero() {
 
       <div className="hero-col hero-center">
 
-        <span className="hero-ornament hero-ornament-top" aria-hidden="true">
-          <Sprig />
-        </span>
-
         <div className="hero-mobile-image">
           <img className="hero-photo" src={slide.leftImage} alt="Photo mise en avant" />
         </div>
+
+        <span className="hero-ornament" aria-hidden="true">
+          <ZenStones />
+        </span>
 
         <div className="hero-slide active" key={slide.id}>
           <span className="hero-kicker">{slide.kicker}</span>
