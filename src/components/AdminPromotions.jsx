@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Plus, Search, X, Eye, Pencil, Trash2, Tag, Percent, Calendar, Package, TagIcon, Sparkles } from 'lucide-react';
 import { listenPromotions, upsertPromotion, deletePromotion } from '../firebase/collections.js';
+import ConfirmDialog from './ConfirmDialog.jsx';
 import { uploadImageToCloudinary } from '../cloudinary.js';
 import { formatPriceEUR } from '../data/products.js';
 
@@ -48,6 +49,7 @@ export default function AdminPromotions({ products, externalQuery }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [imageBusy, setImageBusy] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const fileRef = useRef(null);
 
   const [form, setForm] = useState({
@@ -182,8 +184,12 @@ export default function AdminPromotions({ products, externalQuery }) {
     }
   };
 
-  const remove = async (id) => {
-    if (!confirm('Supprimer cette promotion ?')) return;
+  const remove = (id) => setDeleteTarget(id);
+
+  const confirmRemove = async () => {
+    const id = deleteTarget;
+    setDeleteTarget(null);
+    if (!id) return;
     try {
       await deletePromotion(id);
     } catch (e) {
@@ -622,6 +628,15 @@ export default function AdminPromotions({ products, externalQuery }) {
           </div>
         </div>
       )}
+
+      <ConfirmDialog
+        open={!!deleteTarget}
+        title="Supprimer la promotion"
+        message="Confirmer la suppression de cette promotion ? Elle sera retirée de la boutique."
+        confirmLabel="Supprimer"
+        onConfirm={confirmRemove}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }

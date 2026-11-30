@@ -78,7 +78,7 @@ const SLIDES = [
       </>
     ),
     subtitle:
-      'soin visage : nettoyage, éclat, hydratation — des résultats visibles et durables.',
+      'soin visage : nettoyage, éclat, hydratation : des résultats visibles et durables.',
     leftImage: 'soin visage (2).PNG',
     rightImage: 'soin visage (1).PNG',
   },
@@ -93,7 +93,7 @@ const SLIDES = [
       </>
     ),
     subtitle:
-      'beaute du regard : rehaussement, brow lift, teinture — un résultat élégant et précis.',
+      'beaute du regard : rehaussement, brow lift, teinture : un résultat élégant et précis.',
     leftImage: 'regard.jpg',
     rightImage: 'beauté regard (3).PNG',
   },
@@ -180,10 +180,6 @@ export default function Hero() {
             ))}
           </div>
         </div>
-
-        <span className="hero-ornament hero-ornament-bottom" aria-hidden="true">
-          <Sprig />
-        </span>
       </div>
 
       <div className="hero-col hero-right">

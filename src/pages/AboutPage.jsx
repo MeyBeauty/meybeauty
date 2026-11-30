@@ -141,13 +141,13 @@ export default function AboutPage() {
 <section className="about-intro" aria-label="Présentation">
   <div className="about-collage" aria-hidden="true">
     <div className="about-img about-img-main">
-      <img src="/mey-beauty%20(1).jpeg" alt="Mey Beauty — Institut" />
+      <img src="/mey-beauty%20(1).jpeg" alt="Mey Beauty · Institut" />
     </div>
     <div className="about-img about-img-top">
-      <img src="/mey-beauty%20(5).jpeg" alt="Mey Beauty — Soins" />
+      <img src="/mey-beauty%20(5).jpeg" alt="Mey Beauty · Soins" />
     </div>
     <div className="about-img about-img-bottom">
-      <img src="/mey-beauty%20(6).jpeg" alt="Mey Beauty — Détails" />
+      <img src="/mey-beauty%20(6).jpeg" alt="Mey Beauty · Détails" />
     </div>
   </div>
 
@@ -159,7 +159,7 @@ export default function AboutPage() {
       <br /><br />
       Nous croyons que la beauté ne réside pas dans l’artifice, mais dans la santé et la vitalité de votre peau, le galbe naturel de votre silhouette et la précision d’un regard sublimé.
       <br /><br />
-      C’est pourquoi nous sélectionnons rigoureusement des protocoles d’avant-garde et des partenaires de renom mondial — comme les technologies de pointe LPG — pour garantir des résultats visibles dès la première séance, sans jamais faire de compromis sur votre moment de détente.
+      C’est pourquoi nous sélectionnons rigoureusement des protocoles d’avant-garde et des partenaires de renom mondial, comme les technologies de pointe LPG, pour garantir des résultats visibles dès la première séance, sans jamais faire de compromis sur votre moment de détente.
       <br /><br />
       Retrouvez-nous dans nos locaux sur Viry‑Châtillon, pour un instant de beauté et de sérénité.
     </p>
@@ -227,7 +227,7 @@ export default function AboutPage() {
         <div className="about-instituts-grid">
           <div className="ni-salon-card">
             <div className="ni-salon-image">
-              <img src="/mey-beauty%20(1).jpeg" alt="Mey Beauty — Place du Marché" />
+              <img src="/mey-beauty%20(1).jpeg" alt="Mey Beauty · Place du Marché" />
               <div className="ni-salon-image-overlay" />
               <div className="ni-salon-image-content">
                 <p className="ni-salon-label">Institut Mey Beauty</p>
@@ -258,7 +258,7 @@ export default function AboutPage() {
 
           <div className="ni-salon-card">
             <div className="ni-salon-image">
-              <img src="/Institut Mey Beauty Boulevard Gabriel Péri.png" alt="Mey Beauty — Boulevard Gabriel Péri" />
+              <img src="/Institut Mey Beauty Boulevard Gabriel Péri.png" alt="Mey Beauty · Boulevard Gabriel Péri" />
               <div className="ni-salon-image-overlay" />
               <div className="ni-salon-image-content">
                 <p className="ni-salon-label">Institut Mey Beauty</p>

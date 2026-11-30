@@ -1,23 +1,15 @@
 import { useMemo, useState, useCallback, useEffect, useRef } from 'react';
 import {
   CreditCard,
-  ShieldCheck,
   CheckCircle,
   ArrowRight,
   ChevronRight,
   Lock,
   X,
   Wallet,
-  User,
-  Mail,
-  Phone,
   MapPin,
-  Building2,
   Sparkles,
   Truck,
-  Package,
-  Building,
-  FileText,
   Check,
 } from 'lucide-react';
 import { getProductById as getLocalProductById, formatPriceEUR } from '../data/products.js';
@@ -463,7 +455,7 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
   const [servicePoints, setServicePoints] = useState([]);
   const [servicePointsLoading, setServicePointsLoading] = useState(false);
   const [servicePointsError, setServicePointsError] = useState('');
-  const [selectedPickupInstitute, setSelectedPickupInstitute] = useState('Mey Beauty — Place du Marché');
+  const [selectedPickupInstitute, setSelectedPickupInstitute] = useState('Mey Beauty · Place du Marché');
   const [addressSuggestions, setAddressSuggestions] = useState([]);
   const [showAddressSuggestions, setShowAddressSuggestions] = useState(false);
   const [addressSearchTimeout, setAddressSearchTimeout] = useState(null);
@@ -701,7 +693,7 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
 
   const renderPayPal = () => {
     if (!window.paypal) {
-      setErrorMsg('SDK PayPal non chargé — vérifiez votre connexion.');
+      setErrorMsg('SDK PayPal non chargé : vérifiez votre connexion.');
       return;
     }
     if (!paypalButtonRef.current) return;
@@ -808,42 +800,51 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
     paypal: 'Paiement PayPal'
   }[step];
 
-  const stepIcon = step === 'paypal' ? <Wallet size={18} strokeWidth={1.8} /> : step === 'shipping' ? <Truck size={18} strokeWidth={1.8} /> : <CreditCard size={18} strokeWidth={1.8} />;
+  const stepIndex = step === 'customer' ? 0 : step === 'shipping' ? 1 : 2;
 
   return (
     <div className="checkout-modal-overlay open" onClick={onClose}>
       <div className="checkout-modal checkout-modal-wide" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
-        <div className="checkout-modal-header">
-          <div className="checkout-modal-header-left">
-            <span className="checkout-modal-icon">
-              {stepIcon}
-            </span>
-            <div>
-              <div className="checkout-modal-title">{stepTitle}</div>
-              <div className="checkout-modal-amount">{formatPriceEUR(amount)}</div>
-            </div>
+        <aside className="checkout-modal-visual" aria-hidden="true">
+          <img
+            className="checkout-modal-visual-img"
+            src="https://images.pexels.com/photos/5622859/pexels-photo-5622859.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt=""
+            loading="lazy"
+          />
+          <div className="checkout-modal-visual-veil" />
+          <div className="checkout-modal-visual-top">
+            <span className="checkout-modal-visual-brand">Mey Beauty</span>
+            <span className="checkout-modal-visual-place">Paris</span>
           </div>
-          <button type="button" className="checkout-modal-close" onClick={onClose} aria-label="Fermer">
-            <X size={18} />
-          </button>
-        </div>
+          <div className="checkout-modal-visual-bottom">
+            <span className="checkout-modal-visual-label">Total de la commande</span>
+            <span className="checkout-modal-visual-amount">{formatPriceEUR(amount)}</span>
+          </div>
+        </aside>
 
-        <div className="checkout-modal-body">
+        <div className="checkout-modal-main">
+          <div className="checkout-modal-header">
+            <div className="checkout-modal-header-text">
+              <span className="checkout-modal-kicker">Commande · Étape {stepIndex + 1} sur 3</span>
+              <h3 className="checkout-modal-title">{stepTitle}</h3>
+              <span className="checkout-modal-amount-mobile">{formatPriceEUR(amount)}</span>
+            </div>
+            <button type="button" className="checkout-modal-close" onClick={onClose} aria-label="Fermer">
+              <X size={20} strokeWidth={1.5} />
+            </button>
+          </div>
+
+          <div className="checkout-modal-body">
           {/* Step progress */}
-          <div className="checkout-progress">
-            <div className={`checkout-progress-step${step !== 'customer' ? ' active' : ''}${step === 'customer' ? ' current' : ''}`}>
-              <span className="checkout-progress-num">1</span>
-              <span className="checkout-progress-label">Informations</span>
+          <div className="checkout-progress" aria-hidden="true">
+            <div className="checkout-progress-labels">
+              <span className={`checkout-progress-step${stepIndex === 0 ? ' current' : ''}${stepIndex > 0 ? ' done' : ''}`}>Informations</span>
+              <span className={`checkout-progress-step${stepIndex === 1 ? ' current' : ''}${stepIndex > 1 ? ' done' : ''}`}>Livraison</span>
+              <span className={`checkout-progress-step${stepIndex === 2 ? ' current' : ''}`}>Paiement</span>
             </div>
-            <div className={`checkout-progress-line${step === 'shipping' || step === 'payment' || step === 'card' || step === 'paypal' ? ' active' : ''}`} />
-            <div className={`checkout-progress-step${step === 'payment' || step === 'card' || step === 'paypal' ? ' active' : ''}${step === 'shipping' ? ' current' : ''}`}>
-              <span className="checkout-progress-num">2</span>
-              <span className="checkout-progress-label">Livraison</span>
-            </div>
-            <div className={`checkout-progress-line${step === 'payment' || step === 'card' || step === 'paypal' ? ' active' : ''}`} />
-            <div className={`checkout-progress-step${step === 'card' || step === 'paypal' ? ' active' : ''}${step === 'payment' ? ' current' : ''}`}>
-              <span className="checkout-progress-num">3</span>
-              <span className="checkout-progress-label">Paiement</span>
+            <div className="checkout-progress-track">
+              <span className="checkout-progress-fill" style={{ width: `${((stepIndex + 1) / 3) * 100}%` }} />
             </div>
           </div>
 
@@ -856,59 +857,68 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
           {/* Step 1: Customer information */}
           {(step === 'customer') && (
             <div className="checkout-step">
-              <div className="cart-customer-form cart-customer-form-modern checkout-customer-form">
+              <div className="checkout-customer-form">
                 <div className="cart-form-row">
-                  <div className="cart-input-group">
-                    <User size={15} className="cart-input-icon" />
+                  <div className="checkout-field">
+                    <label className="checkout-field-label" htmlFor="checkout-firstname">Prénom</label>
                     <input
+                      id="checkout-firstname"
                       type="text"
-                      placeholder="Prénom"
+                      placeholder="Marie"
                       value={customerInfo.firstName}
                       onChange={(e) => updateField('firstName', e.target.value)}
                       className="cart-form-input"
+                      autoComplete="given-name"
                     />
                   </div>
-                  <div className="cart-input-group">
-                    <User size={15} className="cart-input-icon" />
+                  <div className="checkout-field">
+                    <label className="checkout-field-label" htmlFor="checkout-lastname">Nom</label>
                     <input
+                      id="checkout-lastname"
                       type="text"
-                      placeholder="Nom"
+                      placeholder="Dupont"
                       value={customerInfo.lastName}
                       onChange={(e) => updateField('lastName', e.target.value)}
                       className="cart-form-input"
+                      autoComplete="family-name"
                     />
                   </div>
                 </div>
 
                 <div className="cart-form-row">
-                  <div className="cart-input-group">
-                    <Mail size={15} className="cart-input-icon" />
+                  <div className="checkout-field">
+                    <label className="checkout-field-label" htmlFor="checkout-email">Email</label>
                     <input
+                      id="checkout-email"
                       type="email"
-                      placeholder="Email"
+                      placeholder="marie@exemple.fr"
                       value={customerInfo.email}
                       onChange={(e) => updateField('email', e.target.value)}
                       className="cart-form-input"
+                      autoComplete="email"
                     />
                   </div>
-                  <div className="cart-input-group">
-                    <Phone size={15} className="cart-input-icon" />
+                  <div className="checkout-field">
+                    <label className="checkout-field-label" htmlFor="checkout-phone">Téléphone</label>
                     <input
+                      id="checkout-phone"
                       type="tel"
-                      placeholder="Téléphone"
+                      placeholder="06 12 34 56 78"
                       value={customerInfo.phone}
                       onChange={(e) => updateField('phone', e.target.value)}
                       className="cart-form-input"
+                      autoComplete="tel"
                     />
                   </div>
                 </div>
 
-                <div className="cart-form-row cart-form-row-address">
-                  <div className="cart-input-group cart-input-group-full address-autocomplete-wrapper">
-                    <MapPin size={15} className="cart-input-icon" />
+                <div className="cart-form-row">
+                  <div className="checkout-field checkout-field-full address-autocomplete-wrapper">
+                    <label className="checkout-field-label" htmlFor="checkout-address">Adresse</label>
                     <input
+                      id="checkout-address"
                       type="text"
-                      placeholder="Adresse (commencez à taper...)"
+                      placeholder="Commencez à taper votre adresse…"
                       value={customerInfo.address}
                       onChange={(e) => handleAddressChange(e.target.value)}
                       onBlur={() => setTimeout(() => setShowAddressSuggestions(false), 200)}
@@ -941,31 +951,42 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
                 </div>
 
                 <div className="cart-form-row cart-form-row-city">
-                  <div className="cart-input-group">
-                    <Building2 size={15} className="cart-input-icon" />
+                  <div className="checkout-field">
+                    <label className="checkout-field-label" htmlFor="checkout-city">Ville</label>
                     <input
+                      id="checkout-city"
                       type="text"
-                      placeholder="Ville"
+                      placeholder="Viry-Châtillon"
                       value={customerInfo.city}
                       onChange={(e) => updateField('city', e.target.value)}
                       className="cart-form-input"
+                      autoComplete="address-level2"
                     />
                   </div>
-                  <input
-                    type="text"
-                    placeholder="Code postal"
-                    value={customerInfo.postalCode}
-                    onChange={(e) => updateField('postalCode', e.target.value)}
-                    className="cart-form-input cart-form-input-postal"
-                  />
+                  <div className="checkout-field checkout-field-postal">
+                    <label className="checkout-field-label" htmlFor="checkout-postal">Code postal</label>
+                    <input
+                      id="checkout-postal"
+                      type="text"
+                      placeholder="91170"
+                      value={customerInfo.postalCode}
+                      onChange={(e) => updateField('postalCode', e.target.value)}
+                      className="cart-form-input"
+                      inputMode="numeric"
+                      autoComplete="postal-code"
+                    />
+                  </div>
                 </div>
 
                 <div className="cart-form-row">
-                  <div className="cart-input-group cart-input-group-full">
-                    <Building size={15} className="cart-input-icon" />
+                  <div className="checkout-field checkout-field-full">
+                    <label className="checkout-field-label" htmlFor="checkout-complement">
+                      Complément d'adresse <span className="checkout-field-optional">(optionnel)</span>
+                    </label>
                     <input
+                      id="checkout-complement"
                       type="text"
-                      placeholder="Complément d'adresse (Bâtiment, étage, digicode, apt...)"
+                      placeholder="Bâtiment, étage, digicode, apt…"
                       value={customerInfo.addressComplement || ''}
                       onChange={(e) => updateField('addressComplement', e.target.value)}
                       className="cart-form-input"
@@ -974,11 +995,14 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
                 </div>
 
                 <div className="cart-form-row">
-                  <div className="cart-input-group cart-input-group-full">
-                    <FileText size={15} className="cart-input-icon" />
+                  <div className="checkout-field checkout-field-full">
+                    <label className="checkout-field-label" htmlFor="checkout-notes">
+                      Instructions de livraison <span className="checkout-field-optional">(optionnel)</span>
+                    </label>
                     <input
+                      id="checkout-notes"
                       type="text"
-                      placeholder="Instructions de livraison (ex: laisser au gardien...)"
+                      placeholder="Ex : laisser le colis au gardien"
                       value={customerInfo.deliveryNotes || ''}
                       onChange={(e) => updateField('deliveryNotes', e.target.value)}
                       className="cart-form-input"
@@ -1045,35 +1069,35 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
                   <div className="pickup-institute-box">
                     <p className="pickup-institute-title">Choisissez votre institut de retrait :</p>
                     <div className="pickup-institute-list">
-                      <label className={`pickup-institute-item${shippingInfo.pickupLocation === 'Mey Beauty — Place du Marché' ? ' selected' : ''}`}>
+                      <label className={`pickup-institute-item${shippingInfo.pickupLocation === 'Mey Beauty · Place du Marché' ? ' selected' : ''}`}>
                         <input
                           type="radio"
                           name="pickup-inst-choice"
-                          checked={shippingInfo.pickupLocation === 'Mey Beauty — Place du Marché'}
+                          checked={shippingInfo.pickupLocation === 'Mey Beauty · Place du Marché'}
                           onChange={() => {
-                            setSelectedPickupInstitute('Mey Beauty — Place du Marché');
-                            handlePickupStoreSelect('Mey Beauty — Place du Marché');
+                            setSelectedPickupInstitute('Mey Beauty · Place du Marché');
+                            handlePickupStoreSelect('Mey Beauty · Place du Marché');
                           }}
                         />
                         <span className="pickup-inst-radio" />
                         <div className="pickup-inst-text">
-                          <strong>Mey Beauty — Place du Marché</strong>
+                          <strong>Mey Beauty · Place du Marché</strong>
                           <span>6 Place des Martyrs de Châteaubriand, 91170 Viry-Châtillon</span>
                         </div>
                       </label>
-                      <label className={`pickup-institute-item${shippingInfo.pickupLocation === 'Mey Beauty — Boulevard Gabriel Péri' ? ' selected' : ''}`}>
+                      <label className={`pickup-institute-item${shippingInfo.pickupLocation === 'Mey Beauty · Boulevard Gabriel Péri' ? ' selected' : ''}`}>
                         <input
                           type="radio"
                           name="pickup-inst-choice"
-                          checked={shippingInfo.pickupLocation === 'Mey Beauty — Boulevard Gabriel Péri'}
+                          checked={shippingInfo.pickupLocation === 'Mey Beauty · Boulevard Gabriel Péri'}
                           onChange={() => {
-                            setSelectedPickupInstitute('Mey Beauty — Boulevard Gabriel Péri');
-                            handlePickupStoreSelect('Mey Beauty — Boulevard Gabriel Péri');
+                            setSelectedPickupInstitute('Mey Beauty · Boulevard Gabriel Péri');
+                            handlePickupStoreSelect('Mey Beauty · Boulevard Gabriel Péri');
                           }}
                         />
                         <span className="pickup-inst-radio" />
                         <div className="pickup-inst-text">
-                          <strong>Mey Beauty — Boulevard Gabriel Péri</strong>
+                          <strong>Mey Beauty · Boulevard Gabriel Péri</strong>
                           <span>Boulevard Gabriel Péri, 91170 Viry-Châtillon</span>
                         </div>
                       </label>
@@ -1317,7 +1341,7 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
               <div className="checkout-paypal-wrap">
                 {!paypalClientId ? (
                   <div className="cart-pay-alert cart-pay-alert-warning">
-                    PayPal non configuré — Vérifiez VITE_PAYPAL_CLIENT_ID
+                    PayPal non configuré : Vérifiez VITE_PAYPAL_CLIENT_ID
                   </div>
                 ) : (
                   <>
@@ -1342,9 +1366,10 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
           )}
         </div>
 
-        <div className="checkout-modal-footer">
-          <Lock size={12} />
-          <span>Paiement 100% sécurisé · Connexion chiffrée</span>
+          <div className="checkout-modal-footer">
+            <Lock size={12} />
+            <span>Paiement 100% sécurisé · Connexion chiffrée</span>
+          </div>
         </div>
       </div>
     </div>

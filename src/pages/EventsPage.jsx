@@ -62,7 +62,7 @@ export default function EventsPage() {
       />
       <main className="events-page">
 
-        {/* ===== HERO — inchangé ===== */}
+        {/* ===== HERO : inchangé ===== */}
         <section className="events-hero" aria-label="Moments privilégiés">
           <h1>Moments privilégiés</h1>
           <div className="events-breadcrumb">
@@ -72,7 +72,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ===== INTRO — split éditorial avec arche + badge flottant ===== */}
+        {/* ===== INTRO : split éditorial avec arche + badge flottant ===== */}
         <section className="ev-intro" aria-label="Présentation">
           <div className="ev-intro-visual">
             <div className="ev-intro-arch">
@@ -106,7 +106,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ===== FORMULES — liste éditoriale numérotée ===== */}
+        {/* ===== FORMULES : liste éditoriale numérotée ===== */}
         <section className="ev-menu" aria-label="Nos formules">
           <div className="ev-menu-header">
             <span className="ev-kicker">Nos formules</span>
@@ -127,7 +127,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ===== GALERIE — bento asymétrique ===== */}
+        {/* ===== GALERIE : bento asymétrique ===== */}
         <section className="ev-gallery" aria-label="Galerie">
           <div className="ev-menu-header">
             <span className="ev-kicker">L’ambiance</span>
@@ -143,7 +143,7 @@ export default function EventsPage() {
           </div>
         </section>
 
-        {/* ===== BANDEAU SIGNATURE — CTA + Contact fusionnés ===== */}
+        {/* ===== BANDEAU SIGNATURE : CTA + Contact fusionnés ===== */}
         <section className="ev-signature" aria-label="Demande de devis et contact">
           <div className="ev-signature-inner">
             <span className="ev-kicker ev-kicker-light">Moments privilégiés</span>

@@ -391,7 +391,7 @@ export default function ServiceDetailPage({ slug }) {
   return (
     <>
       <SEO
-        title={`${service.title} — Mey Beauty | Institut Viry-Châtillon (91)`}
+        title={`${service.title} · Mey Beauty | Institut Viry-Châtillon (91)`}
         description={service.intro}
       />
       <main className="service-detail-page" style={{ background: 'var(--nude-light)', minHeight: '100vh' }}>
@@ -540,7 +540,7 @@ export default function ServiceDetailPage({ slug }) {
         <div className="sd-planity-overlay" onClick={() => setShowBooking(false)}>
           <div className="sd-planity-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="sd-planity-header">
-              <h3>Réserver — {service.title}</h3>
+              <h3>Réserver · {service.title}</h3>
               <button type="button" onClick={() => setShowBooking(false)} aria-label="Fermer">
                 <X size={20} strokeWidth={1.5} />
               </button>

@@ -223,7 +223,7 @@ export default function ProductDetailPage() {
 
         <section className="pd-product-layout" aria-label="Détail du produit">
 
-          {/* ── Galerie — inchangée ── */}
+          {/* ── Galerie : inchangée ── */}
           <div className="pd-product-gallery">
             <div className="pd-main-img-wrap">
               <img src={mainImg} alt={product.name} className="pd-main-img" loading="lazy" />
@@ -247,7 +247,7 @@ export default function ProductDetailPage() {
           <div className="pd-product-info">
             <h1 className="pd-product-title">{product.name}</h1>
 
-            {/* Prix / promo — inchangé */}
+            {/* Prix / promo : inchangé */}
             {promotion ? (
               <div className="pd-promo-section">
                 <span className="pd-promo-badge" style={{ background: promotion.badgeColor || '#ef4444' }}>
@@ -274,7 +274,7 @@ export default function ProductDetailPage() {
             )}
 
             {/* ────────────────────────────────────────────────────
-                MÉTA-INFOS — remplacées par des puces bien stylées
+                MÉTA-INFOS : remplacées par des puces bien stylées
                 (seule modification par rapport à l'original)
             ──────────────────────────────────────────────────── */}
             <div style={{
@@ -320,7 +320,7 @@ export default function ProductDetailPage() {
             </div>
 
             {/* ────────────────────────────────────────────────────
-                DESCRIPTION — même classe CSS, juste un peu d'air
+                DESCRIPTION : même classe CSS, juste un peu d'air
                 (seule modification par rapport à l'original)
             ──────────────────────────────────────────────────── */}
             <p className="pd-product-desc" style={{ lineHeight: 1.75, marginBottom: 24 }}>
@@ -328,7 +328,7 @@ export default function ProductDetailPage() {
             </p>
 
             {/* ────────────────────────────────────────────────────
-                AJOUT AU PANIER — boutons +/- redessinés,
+                AJOUT AU PANIER : boutons +/- redessinés,
                 reste identique à l'original
             ──────────────────────────────────────────────────── */}
             <div className="pd-add-row" aria-label="Ajout au panier">
@@ -405,7 +405,7 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* ── Sidebar — inchangée ── */}
+          {/* ── Sidebar : inchangée ── */}
           <aside className="pd-product-sidebar" aria-label="Sidebar">
             <div>
               <div className="pd-sidebar-title">Recherche produit</div>
@@ -475,7 +475,7 @@ export default function ProductDetailPage() {
           </aside>
         </section>
 
-        {/* Produits associés — inchangés */}
+        {/* Produits associés : inchangés */}
         <section className="pd-related-section" aria-label="Produits associés">
           <h2 className="pd-related-title">Produits associés</h2>
           <div className="pd-related-grid">

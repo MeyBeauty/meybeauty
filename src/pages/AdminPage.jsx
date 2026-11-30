@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import AdminPromotions from '../components/AdminPromotions.jsx';
 import AdminOrders from '../components/AdminOrders.jsx';
+import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { products as catalogProducts, formatPriceEUR } from '../data/products.js';
@@ -897,6 +898,7 @@ function AdminProducts({ products, setProducts, onOpenDetail, editIdFromNav, cle
   const [modalOpen, setModalOpen] = useState(false);
   const [editingId, setEditingId] = useState('');
   const [imageBusy, setImageBusy] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState(null);
   const productFileRef = useRef(null);
 
   const editing = useMemo(() => products.find((p) => p.id === editingId) || null, [products, editingId]);
@@ -1062,8 +1064,12 @@ function AdminProducts({ products, setProducts, onOpenDetail, editIdFromNav, cle
     setModalOpen(false);
   };
 
-  const remove = (id) => {
-    if (!window.confirm('Supprimer ce produit ?')) return;
+  const remove = (id) => setPendingDelete(id);
+
+  const confirmRemove = () => {
+    const id = pendingDelete;
+    setPendingDelete(null);
+    if (!id) return;
     setProducts((prev) => prev.filter((p) => p.id !== id));
     deleteProduct(id).catch(() => {
       // ignore
@@ -1320,6 +1326,15 @@ function AdminProducts({ products, setProducts, onOpenDetail, editIdFromNav, cle
           </div>
         </div>
       </Drawer>
+
+      <ConfirmDialog
+        open={!!pendingDelete}
+        title="Supprimer le produit"
+        message="Confirmer la suppression de ce produit ? Cette action est définitive."
+        confirmLabel="Supprimer"
+        onConfirm={confirmRemove}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 }
@@ -1327,6 +1342,7 @@ function AdminProducts({ products, setProducts, onOpenDetail, editIdFromNav, cle
 function AdminBlog({ posts, setPosts, onOpenDetail }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
+  const [pendingDelete, setPendingDelete] = useState(null);
   const pageSize = 10;
 
   const filtered = useMemo(() => {
@@ -1358,8 +1374,12 @@ function AdminBlog({ posts, setPosts, onOpenDetail }) {
     if (typeof onOpenDetail === 'function') onOpenDetail(id);
   };
 
-  const remove = (id) => {
-    if (!window.confirm('Supprimer cet article ?')) return;
+  const remove = (id) => setPendingDelete(id);
+
+  const confirmRemove = () => {
+    const id = pendingDelete;
+    setPendingDelete(null);
+    if (!id) return;
     setPosts((prev) => prev.filter((p) => p.id !== id));
     deletePost(id).catch(() => {
       // ignore
@@ -1450,6 +1470,14 @@ function AdminBlog({ posts, setPosts, onOpenDetail }) {
         </div>
       </div>
 
+      <ConfirmDialog
+        open={!!pendingDelete}
+        title="Supprimer l'article"
+        message="Confirmer la suppression de cet article de blog ? Cette action est définitive."
+        confirmLabel="Supprimer"
+        onConfirm={confirmRemove}
+        onCancel={() => setPendingDelete(null)}
+      />
     </div>
   );
 }
@@ -1864,7 +1892,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
 
   const formatOrderDate = (order) => {
     const date = getOrderDate(order);
-    return date ? date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
+    return date ? date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }) : '–';
   };
 
   return (
@@ -1997,7 +2025,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
                     return (
                       <tr key={order.id}>
                         <td><strong>#{String(order.id || '').slice(-8).toUpperCase()}</strong></td>
-                        <td>{`${order.customer?.firstName || ''} ${order.customer?.lastName || ''}`.trim() || order.customer?.email || '—'}</td>
+                        <td>{`${order.customer?.firstName || ''} ${order.customer?.lastName || ''}`.trim() || order.customer?.email || '–'}</td>
                         <td>{formatOrderDate(order)}</td>
                         <td><span className={`status-badge ${status}`}>{ORDER_STATUS_LABELS[status] || status}</span></td>
                         <td><strong>{formatPriceEUR(getOrderTotalCents(order))}</strong></td>

@@ -6,7 +6,7 @@ const CATS = [
     className: 'cat-item cat-1',
     kicker: 'Éclat',
     title: 'Soin du visage\nSur‑mesure',
-    cta: '— Découvrir ce service —',
+    cta: 'Découvrir ce service',
     href: '#service/visage',
     video: 'https://www.pexels.com/fr-fr/download/video/9335813/',
     image: '',
@@ -16,7 +16,7 @@ const CATS = [
     className: 'cat-item cat-2',
     kicker: 'Silhouette',
     title: 'Minceur',
-    cta: '— Découvrir ce service —',
+    cta: 'Découvrir ce service',
     href: '#service/minceur',
     video: 'https://www.pexels.com/fr-fr/download/video/32828416/',
     image: '',
@@ -29,13 +29,13 @@ const CATS = [
     left: {
       kicker: 'Épilation',
       title: 'Épilation\nà la cire',
-      cta: '— Découvrir ce service —',
+      cta: 'Découvrir ce service',
       href: '#service/epilation-cire',
     },
     right: {
       kicker: 'Épilation',
       title: 'Épilation\ndéfinitive',
-      cta: '— Découvrir ce service —',
+      cta: 'Découvrir ce service',
       href: '#service/epilation-definitive',
     },
   },
@@ -44,7 +44,7 @@ const CATS = [
     className: 'cat-item cat-3',
     kicker: 'Regard',
     title: 'Beauté du\nRegard',
-    cta: '— Découvrir ce service —',
+    cta: 'Découvrir ce service',
     href: '#service/regard',
     video: 'https://www.pexels.com/fr-fr/download/video/8502623/',
     image: '',
@@ -54,7 +54,7 @@ const CATS = [
     className: 'cat-item cat-5',
     kicker: 'Maillot',
     title: 'Soin du\nmaillot',
-    cta: '— Découvrir ce service —',
+    cta: 'Découvrir ce service',
     href: '#service/maillot',
     video: '/epilation du maillot.mp4',
   },
@@ -63,7 +63,7 @@ const CATS = [
     className: 'cat-item cat-4',
     kicker: 'Mains',
     title: 'Onglerie\nPremium',
-    cta: '— Découvrir ce service —',
+    cta: 'Découvrir ce service',
     href: '#service/mains',
     video: '',
     imageOnly: true,
@@ -166,7 +166,7 @@ export default function CategoryGrid({ items = CATS, className = 'cat-grid' }) {
                   <h3 className="cat-title">
                     <TitleWithBreaks text={cat.left.title} />
                   </h3>
-                  <a href={cat.left.href} className="btn-cta-outline">{cat.left.cta || '— Découvrir ce service —'}</a>
+                  <a href={cat.left.href} className="btn-cta-outline">{cat.left.cta || 'Découvrir ce service'}</a>
                 </div>
               </div>
 
@@ -180,7 +180,7 @@ export default function CategoryGrid({ items = CATS, className = 'cat-grid' }) {
                   <h3 className="cat-title">
                     <TitleWithBreaks text={cat.right.title} />
                   </h3>
-                  <a href={cat.right.href} className="btn-cta-outline">{cat.right.cta || '— Découvrir ce service —'}</a>
+                  <a href={cat.right.href} className="btn-cta-outline">{cat.right.cta || 'Découvrir ce service'}</a>
                 </div>
               </div>
             </div>
@@ -192,7 +192,7 @@ export default function CategoryGrid({ items = CATS, className = 'cat-grid' }) {
                 <h3 className="cat-title">
                   <TitleWithBreaks text={cat.title} />
                 </h3>
-                <a href={cat.href} className="btn-cta-outline">{cat.cta || '— Découvrir ce service —'}</a>
+                <a href={cat.href} className="btn-cta-outline">{cat.cta || 'Découvrir ce service'}</a>
               </div>
             </>
           )}

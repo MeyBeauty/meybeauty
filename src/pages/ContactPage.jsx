@@ -69,7 +69,7 @@ export default function ContactPage() {
               <div className="contact-institut-card">
                 <img
                   src="/mey-beauty (1).jpeg"
-                  alt="Mey Beauty — Place du Marché"
+                  alt="Mey Beauty · Place du Marché"
                   className="contact-institut-img"
                   loading="lazy"
                 />
@@ -85,7 +85,7 @@ export default function ContactPage() {
               <div className="contact-institut-card">
                 <img
                   src="/Institut Mey Beauty Boulevard Gabriel Péri.png"
-                  alt="Mey Beauty — Boulevard Gabriel Péri"
+                  alt="Mey Beauty · Boulevard Gabriel Péri"
                   className="contact-institut-img"
                   loading="lazy"
                 />

@@ -256,7 +256,7 @@ export default function ShopPage() {
                     </h2>
                     <p style={{ fontFamily: 'var(--font-corps, system-ui)', fontSize: 14, color: 'var(--brun-moyen, #8A6E5A)', lineHeight: 1.6, maxWidth: 420, margin: '0 auto 20px' }}>
                       {search
-                        ? <>Nous n'avons trouvé aucun produit correspondant à « <strong>{search}</strong> ». Ce produit n'est pas disponible pour le moment — il reviendra bientôt en stock.</>
+                        ? <>Nous n'avons trouvé aucun produit correspondant à « <strong>{search}</strong> ». Ce produit n'est pas disponible pour le moment, il reviendra bientôt en stock.</>
                         : "Aucun produit ne correspond à vos filtres. Essayez d'élargir votre recherche ou réinitialisez les filtres."}
                     </p>
                     {(search || activeCategory || activeTag || priceRange < priceBounds.max) && (

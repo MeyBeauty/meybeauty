@@ -131,7 +131,7 @@ export default function ProductsSection() {
       ) : null}
 
       <div className="view-all-wrap">
-        <a href="#shop" className="btn-cta">— Voir Tout —</a>
+        <a href="#shop" className="btn-cta">Voir Tout</a>
       </div>
     </section>
   );

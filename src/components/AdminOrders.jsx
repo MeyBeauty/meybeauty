@@ -3,6 +3,7 @@ import { listenOrders, updateOrderStatus, updateOrderShipping, deleteOrder } fro
 import { auth } from '../firebase/firebase.js';
 import { formatPriceEUR } from '../data/products.js';
 import { useToast } from '../context/ToastContext.jsx';
+import ConfirmDialog from './ConfirmDialog.jsx';
 import { Package, Search, X, Eye, Trash2, Calendar, CreditCard, User, ShoppingBag, Download, Printer, RefreshCw, CheckCircle, Clock, Truck, FileText, ExternalLink } from 'lucide-react';
 
 const getOrderLabelUrl = (order) => order?.shipping?.labelUrl
@@ -42,6 +43,7 @@ export default function AdminOrders() {
     message: ''
   });
   const [labelLoading, setLabelLoading] = useState(false);
+  const [labelConfirm, setLabelConfirm] = useState({ isOpen: false, order: null });
 
   const syncOrderShipping = (orderId, shipping) => {
     setOrders((prev) => prev.map((item) => item.id === orderId ? { ...item, shipping } : item));
@@ -179,14 +181,18 @@ export default function AdminOrders() {
     }
   };
 
-  const handleCancelLabel = async (order) => {
+  const handleCancelLabel = (order) => {
     if (!order.shipping?.sendcloudShipmentId && !order.shipping?.parcelId) {
       showToast('Aucune expédition à annuler sur cette commande', 'error');
       return;
     }
-    if (!window.confirm('Êtes-vous sûr de vouloir annuler cette étiquette d’expédition Sendcloud ?')) {
-      return;
-    }
+    setLabelConfirm({ isOpen: true, order });
+  };
+
+  const confirmCancelLabel = async () => {
+    const order = labelConfirm.order;
+    setLabelConfirm({ isOpen: false, order: null });
+    if (!order) return;
     setLabelLoading(true);
     try {
       const resp = await fetch('/api/sendcloud-cancel-shipment', {
@@ -276,7 +282,7 @@ export default function AdminOrders() {
     } catch (err) {
       console.error('[Admin] Print label error:', err);
       printWindow.location.href = labelUrl;
-      showToast('PDF ouvert dans un nouvel onglet — utilisez Ctrl+P pour imprimer', 'info');
+      showToast('PDF ouvert dans un nouvel onglet : utilisez Ctrl+P pour imprimer', 'info');
     } finally {
       setLabelLoading(false);
     }
@@ -340,7 +346,7 @@ export default function AdminOrders() {
       syncOrderShipping(order.id, shippingUpdate);
       showToast(trackingAvailable
         ? 'Suivi Sendcloud synchronisé et email client envoyé si nécessaire'
-        : 'Commande synchronisée — le suivi n’est pas encore disponible chez Sendcloud', trackingAvailable ? 'success' : 'info');
+        : 'Commande synchronisée : le suivi n’est pas encore disponible chez Sendcloud', trackingAvailable ? 'success' : 'info');
     } catch (err) {
       console.error('[Admin] Refresh tracking error:', err);
       showToast('Erreur: ' + err.message, 'error');
@@ -611,7 +617,7 @@ export default function AdminOrders() {
                       Générer
                     </span>
                   ) : (
-                    <span className="shipping-badge none">—</span>
+                    <span className="shipping-badge none">–</span>
                   )}
                 </td>
                 <td>
@@ -652,18 +658,23 @@ export default function AdminOrders() {
       )}
 
       {/* Confirmation Dialog */}
-      {confirmDialog.isOpen && (
-        <div className="confirm-dialog-overlay" onClick={cancelDelete}>
-          <div className="confirm-dialog" onClick={(e) => e.stopPropagation()}>
-            <h4>Confirmation</h4>
-            <p>{confirmDialog.message}</p>
-            <div className="confirm-dialog-actions">
-              <button className="btn-cancel" onClick={cancelDelete}>Annuler</button>
-              <button className="btn-confirm" onClick={confirmDelete}>Confirmer</button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={confirmDialog.isOpen}
+        title="Supprimer la commande"
+        message={confirmDialog.message}
+        confirmLabel="Supprimer"
+        onConfirm={confirmDelete}
+        onCancel={cancelDelete}
+      />
+
+      <ConfirmDialog
+        open={labelConfirm.isOpen}
+        title="Annuler l'étiquette"
+        message="Êtes-vous sûr de vouloir annuler cette étiquette d’expédition Sendcloud ?"
+        confirmLabel="Oui, annuler"
+        onConfirm={confirmCancelLabel}
+        onCancel={() => setLabelConfirm({ isOpen: false, order: null })}
+      />
 
       {selectedOrder && (
         <div className="order-detail-modal" onClick={() => setSelectedOrder(null)}>
@@ -812,7 +823,7 @@ export default function AdminOrders() {
                     </div>
                   )}
                   {selectedOrder.shipping.testMode && (
-                    <p className="admin-test-mode-note">Mode test — étiquette non facturée</p>
+                    <p className="admin-test-mode-note">Mode test : étiquette non facturée</p>
                   )}
                   {!selectedOrderLabelUrl && selectedOrder.shipping?.shippingOptionCode !== 'pickup:store' && (
                     <div className="admin-label-actions">

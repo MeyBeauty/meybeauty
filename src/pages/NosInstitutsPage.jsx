@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { MapPin, Clock, Phone, ArrowRight, X, Plus } from 'lucide-react';
+import { MapPin, Clock, Phone, ArrowRight, X, Plus, ClipboardList, Zap, CalendarCheck } from 'lucide-react';
 import SEO from '../components/SEO.jsx';
 import PlanityWidget from '../components/PlanityWidget.jsx';
 
@@ -8,7 +8,7 @@ const DEFAULT_PLANITY_KEY = '-OT1v5CLaAu9eXFhWVbA';
 const planityUrl = 'https://www.planity.com/mey-beauty-91170-viry-chatillon-v8i';
 
 /* ────────────────────────────────────────────────────
-   Palette — strictement celle déjà utilisée dans le projet
+   Palette : strictement celle déjà utilisée dans le projet
 ──────────────────────────────────────────────────── */
 const C = {
   ink: '#1A1410',
@@ -81,22 +81,22 @@ const testimonials = [
 ];
 
 const differentiators = [
-  { title: 'Diagnostic avant chaque soin', body: 'Aucune prestation standardisée : chaque geste est ajusté à votre peau, votre morphologie et vos objectifs du moment.' },
-  { title: 'Technologies professionnelles', body: 'LPG Cellu M6, laser, lumière pulsée — des équipements de cabinet, pas de gadgets grand public.' },
-  { title: 'Deux adresses, une constance', body: 'Même protocole, même exigence de soin, où que vous réserviez à Viry-Châtillon.' },
-  { title: 'Rendez-vous en ligne, sans attente', body: 'Réservez en quelques secondes via Planity, confirmation immédiate, rappel automatique.' },
+  { icon: ClipboardList, title: 'Diagnostic avant chaque soin', body: 'Aucune prestation standardisée : chaque geste est ajusté à votre peau, votre morphologie et vos objectifs du moment.' },
+  { icon: Zap, title: 'Technologies professionnelles', body: 'LPG Cellu M6, laser, lumière pulsée : des équipements de cabinet, pas de gadgets grand public.' },
+  { icon: MapPin, title: 'Deux adresses, une constance', body: 'Même protocole, même exigence de soin, où que vous réserviez à Viry-Châtillon.' },
+  { icon: CalendarCheck, title: 'Rendez-vous en ligne, sans attente', body: 'Réservez en quelques secondes via Planity, confirmation immédiate, rappel automatique.' },
 ];
 
 const faqs = [
-  { q: 'Comment réserver un créneau ?', a: "Toutes les prestations se réservent en ligne via Planity — vous choisissez l'institut, le soin et le créneau, confirmation immédiate par SMS." },
+  { q: 'Comment réserver un créneau ?', a: "Toutes les prestations se réservent en ligne via Planity : vous choisissez l'institut, le soin et le créneau, confirmation immédiate par SMS." },
   { q: 'Puis-je annuler ou modifier mon rendez-vous ?', a: 'Oui, directement depuis votre confirmation Planity, jusqu\u2019à 24h avant votre rendez-vous.' },
   { q: 'Quel institut choisir entre les deux adresses ?', a: 'Place du Marché propose la gamme complète (corps, visage, onglerie). Gabriel Péri est spécialisé onglerie et cils. Le même niveau d\u2019exigence partout.' },
-  { q: 'Faut-il préparer sa peau avant une épilation ou un laser ?', a: 'Un exfoliant doux la veille et une peau non exposée au soleil suffisent — l\u2019équipe vous donne toutes les consignes à la réservation.' },
+  { q: 'Faut-il préparer sa peau avant une épilation ou un laser ?', a: 'Un exfoliant doux la veille et une peau non exposée au soleil suffisent : l\u2019équipe vous donne toutes les consignes à la réservation.' },
 ];
 
 /* ────────────────────────────────────────────────────
    Styles partagés (keyframes + responsive minimal)
-   — même logique que le <style> déjà utilisé dans l'ancien ServiceDrawer
+   même logique que le <style> déjà utilisé dans l'ancien ServiceDrawer
 ──────────────────────────────────────────────────── */
 function GlobalKeyframes() {
   return (
@@ -266,7 +266,7 @@ function SalonRow({ salon, reverse, onServiceClick }) {
         </div>
       </div>
 
-      <p className="ni-fiches-title">Fiches beauté — {salon.name}</p>
+      <p className="ni-fiches-title">Fiches beauté · {salon.name}</p>
       <div className="ni-fiches-grid">
         {visible.map((s, i) => (
           <Fiche key={s.name} service={s} index={i} onClick={() => onServiceClick(s, i)} />
@@ -310,7 +310,7 @@ function Gallery() {
 }
 
 /* ────────────────────────────────────────────────────
-   Témoignages (marquee) — cartes taille fixe + "Voir plus"
+   Témoignages (marquee) : cartes taille fixe + "Voir plus"
 ──────────────────────────────────────────────────── */
 function TestimonialCard({ t, expanded, onToggle }) {
   const long = t.text.length > 180;
@@ -410,7 +410,7 @@ function Testimonials() {
 }
 
 /* ────────────────────────────────────────────────────
-   Pourquoi Mey Beauty (sans icônes, sans numérotation)
+   Pourquoi Mey Beauty
 ──────────────────────────────────────────────────── */
 function WhySection() {
   return (
@@ -429,6 +429,21 @@ function WhySection() {
                 borderLeft: i % 2 === 1 ? `1px solid ${C.line}` : 'none',
               }}
             >
+              <div
+                style={{
+                  width: 42,
+                  height: 42,
+                  border: `1px solid ${C.line}`,
+                  borderRadius: 2,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: C.gold,
+                  marginBottom: 18,
+                }}
+              >
+                <d.icon size={19} strokeWidth={1.5} />
+              </div>
               <h3 style={{ fontFamily: FONT_SERIF, fontWeight: 700, fontSize: 21, marginBottom: 10, color: 'var(--brun-dark)' }}>{d.title}</h3>
               <p style={{ fontFamily: FONT_CORPS, fontSize: 14, lineHeight: 1.7, color: 'var(--brun)' }}>{d.body}</p>
             </div>
@@ -484,13 +499,13 @@ function FinalCta() {
     <section style={{ background: C.bg, color: 'var(--brun-dark)', padding: '110px 32px', textAlign: 'center', borderTop: `1px solid ${C.line}` }}>
       <div style={{ maxWidth: 1180, margin: '0 auto' }}>
         <h2 className="section-title" style={{ fontSize: 'clamp(32px,5vw,52px)', marginBottom: 22 }}>Votre rendez-vous vous attend.</h2>
-        <p style={{ fontFamily: FONT_CORPS, opacity: 0.8, fontSize: 15, marginBottom: 36 }}>Choisissez votre institut, votre créneau — on s'occupe du reste.</p>
+        <p style={{ fontFamily: FONT_CORPS, opacity: 0.8, fontSize: 15, marginBottom: 36 }}>Choisissez votre institut, votre créneau : on s'occupe du reste.</p>
         <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
           <a href={salon1.planityUrl} target="_blank" rel="noreferrer" className="btn-rdv">
-            Réserver — Place du Marché
+            Réserver · Place du Marché
           </a>
           <a href={salon2.planityUrl} target="_blank" rel="noreferrer" className="btn-rdv-outline">
-            Réserver — Gabriel Péri
+            Réserver · Gabriel Péri
           </a>
         </div>
       </div>
@@ -532,7 +547,7 @@ export default function NosInstitutsPage() {
   return (
     <>
       <SEO
-        title="Nos Instituts — Mey Beauty | Viry-Châtillon (91)"
+        title="Nos Instituts · Mey Beauty | Viry-Châtillon (91)"
         description="Découvrez les deux instituts Mey Beauty à Viry-Châtillon : épilation, LPG, soins visage, onglerie, extensions de cils. Réservez en ligne sur Planity."
         keywords="institut beauté Viry-Châtillon, Mey Beauty 91, épilation, soin visage, LPG, onglerie, extensions de cils, drainage lymphatique"
       />
@@ -540,7 +555,7 @@ export default function NosInstitutsPage() {
 
       <main className="nos-instituts-page" style={{ background: C.bg }}>
 
-        {/* Hero — inchangé */}
+        {/* Hero : inchangé */}
         <section className="about-hero" aria-label="Nos instituts">
           <h1>Nos instituts</h1>
           <div className="about-breadcrumb">

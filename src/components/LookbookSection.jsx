@@ -66,7 +66,7 @@ export default function LookbookSection() {
             onClick={handleAddToCart}
             style={{ border: 'none', cursor: 'pointer' }}
           >
-            — Ajouter au Panier —
+            Ajouter au Panier
           </button>
         </div>
       </div>
