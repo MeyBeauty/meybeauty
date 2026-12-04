@@ -43,11 +43,11 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Horaires</h4>
           <ul>
-            <li>Lundi · 10h – 18h</li>
-            <li>Mardi · 10h – 18h</li>
-            <li>Mercredi · 10h – 18h</li>
-            <li>Jeudi · 10h – 18h</li>
-            <li>Vendredi · 10h – 21h</li>
+            <li>Lundi · 9h30 – 19h</li>
+            <li>Mardi · 9h30 – 19h</li>
+            <li>Mercredi · 9h30 – 19h</li>
+            <li>Jeudi · 9h30 – 19h</li>
+            <li>Vendredi · 9h30 – 21h</li>
             <li>Samedi · 09h – 17h</li>
             <li>Dimanche · Fermé</li>
           </ul>

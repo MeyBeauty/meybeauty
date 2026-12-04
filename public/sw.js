@@ -1,5 +1,5 @@
 // Service Worker pour Mey Beauty - Cache et Performance
-const CACHE_NAME = 'meybeauty-v4-instagram';
+const CACHE_NAME = 'meybeauty-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -43,24 +43,20 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stratégie Cache-First pour les assets statiques (JS, CSS, images)
-  if (url.pathname.match(/\.(js|css|png|jpg|jpeg|gif|svg|woff|woff2)$/)) {
+  // Stale-While-Revalidate : sert le cache puis met à jour en arrière-plan
+  if (url.pathname.match(/\.(js|css|png|jpg|jpeg|gif|svg|mp4|webp|woff|woff2)$/)) {
     event.respondWith(
-      caches.match(request).then((response) => {
-        if (response) {
-          return response;
-        }
-        return fetch(request).then((fetchResponse) => {
-          // Ne pas mettre en cache les réponses d'erreur
-          if (!fetchResponse || fetchResponse.status !== 200) {
-            return fetchResponse;
+      caches.match(request).then((cached) => {
+        const fresh = fetch(request).then((fetchResponse) => {
+          if (fetchResponse && fetchResponse.status === 200) {
+            const clone = fetchResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, clone);
+            });
           }
-          const responseToCache = fetchResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(request, responseToCache);
-          });
           return fetchResponse;
-        });
+        }).catch(() => cached);
+        return cached || fresh;
       })
     );
     return;

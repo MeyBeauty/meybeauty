@@ -141,13 +141,13 @@ export default function AboutPage() {
 <section className="about-intro" aria-label="Présentation">
   <div className="about-collage" aria-hidden="true">
     <div className="about-img about-img-main">
-      <img src="/mey-beauty%20(1).jpeg" alt="Mey Beauty · Institut" />
+      <img src="/melanie%20en%20prestation%20meybeauty.jpeg" alt="Mélanie en prestation Mey Beauty" />
     </div>
     <div className="about-img about-img-top">
-      <img src="/mey-beauty%20(5).jpeg" alt="Mey Beauty · Soins" />
+      <img src="/mey-beauty%20(1).jpeg" alt="Mey Beauty · Institut" />
     </div>
     <div className="about-img about-img-bottom">
-      <img src="/mey-beauty%20(6).jpeg" alt="Mey Beauty · Détails" />
+      <img src="/melanie%20et%20brianna%20mey%20beauty%20meybeauyt.com.jpeg" alt="Mélanie et Brianna · Mey Beauty" />
     </div>
   </div>
 
@@ -243,7 +243,7 @@ export default function AboutPage() {
                 </div>
                 <div className="ni-salon-meta-item">
                   <Clock size={16} aria-hidden="true" />
-                  <span>Lun–Jeu 10h–18h, Ven 10h–21h, Sam 9h–17h</span>
+                  <span>Lun–Jeu 9h30–19h, Ven 9h30–21h, Sam 9h–17h</span>
                 </div>
                 <div className="ni-salon-meta-item">
                   <PhoneCall size={16} aria-hidden="true" />
@@ -274,11 +274,11 @@ export default function AboutPage() {
                 </div>
                 <div className="ni-salon-meta-item">
                   <Clock size={16} aria-hidden="true" />
-                  <span>Lun–Jeu 10h–18h, Ven 10h–21h, Sam 9h–17h</span>
+                  <span>Lun–Sam 10h–19h</span>
                 </div>
                 <div className="ni-salon-meta-item">
                   <PhoneCall size={16} aria-hidden="true" />
-                  <a href="tel:+33749226801">+33 7 49 22 68 01</a>
+                  <a href="tel:+33686770880">+33 6 86 77 08 80</a>
                 </div>
               </div>
               <a className="ni-salon-rdv" href="https://www.planity.com/mey-beauty-ongles-beaute-du-regard-91170-viry-chatillon" target="_blank" rel="noreferrer">
@@ -383,7 +383,7 @@ export default function AboutPage() {
 
       <TestimonialsSection />
 
-      <section className="about-team" aria-label="Équipe">
+      <section className="about-team" aria-label="Équipe" hidden>
         <div className="about-team-header">
           <span className="section-kicker">L’équipe</span>
           <h2 className="section-title">Des mains expertes, une attention sincère</h2>

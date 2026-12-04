@@ -25,7 +25,10 @@ const CATS = [
     id: 'cat-6',
     className: 'cat-item cat-6 cat-split-item',
     isSplit: true,
-    video: '/epilation.mp4',
+    videoLeft: '/epilation cire.mp4',
+    videoLeftPos: 'center 40%',
+    videoRight: '/epilation.mp4',
+    videoRightPos: 'center 40%',
     left: {
       kicker: 'Épilation',
       title: 'Épilation\nà la cire',
@@ -46,28 +49,17 @@ const CATS = [
     title: 'Beauté du\nRegard',
     cta: 'Découvrir ce service',
     href: '#service/regard',
-    video: 'https://www.pexels.com/fr-fr/download/video/8502623/',
+    video: '/beaute regard.mp4',
     image: '',
   },
   {
     id: 'cat-5',
     className: 'cat-item cat-5',
-    kicker: 'Maillot',
-    title: 'Soin du\nmaillot',
+    kicker: 'Intime',
+    title: 'Rituel\nintime',
     cta: 'Découvrir ce service',
     href: '#service/maillot',
     video: '/epilation du maillot.mp4',
-  },
-  {
-    id: 'cat-4',
-    className: 'cat-item cat-4',
-    kicker: 'Mains',
-    title: 'Onglerie\nPremium',
-    cta: 'Découvrir ce service',
-    href: '#service/mains',
-    video: '',
-    imageOnly: true,
-    image: 'meybeauty.jpg',
   },
 ];
 
@@ -84,7 +76,7 @@ function TitleWithBreaks({ text }) {
   );
 }
 
-function CatBgVideo({ src, label }) {
+function CatBgVideo({ src, label, position }) {
   const videoRef = useRef(null);
 
   const allowVideo = useMemo(() => {
@@ -137,6 +129,7 @@ function CatBgVideo({ src, label }) {
       playsInline
       preload="auto"
       aria-label={label}
+      style={position ? { objectPosition: position } : undefined}
     />
   );
 }
@@ -161,6 +154,10 @@ export default function CategoryGrid({ items = CATS, className = 'cat-grid' }) {
           {cat.isSplit ? (
             <div className="cat-split-wrapper">
               <div className="cat-split-side cat-split-left">
+                {cat.videoLeft ? (
+                  <CatBgVideo src={cat.videoLeft} label={cat.left.kicker} position={cat.videoLeftPos} />
+                ) : null}
+                <div className="cat-overlay" />
                 <div className="cat-split-content">
                   <div className="cat-kicker">{cat.left.kicker}</div>
                   <h3 className="cat-title">
@@ -171,10 +168,14 @@ export default function CategoryGrid({ items = CATS, className = 'cat-grid' }) {
               </div>
 
               <svg className="cat-split-svg-divider" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <line x1="58" y1="0" x2="42" y2="100" stroke="#FFFFFF" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+                <line x1="50" y1="0" x2="50" y2="100" stroke="#FFFFFF" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
               </svg>
 
               <div className="cat-split-side cat-split-right">
+                {cat.videoRight ? (
+                  <CatBgVideo src={cat.videoRight} label={cat.right.kicker} position={cat.videoRightPos} />
+                ) : null}
+                <div className="cat-overlay" />
                 <div className="cat-split-content">
                   <div className="cat-kicker">{cat.right.kicker}</div>
                   <h3 className="cat-title">

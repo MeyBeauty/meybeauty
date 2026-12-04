@@ -115,12 +115,12 @@ const SERVICES = {
   },
   maillot: {
     slug: 'maillot',
-    kicker: 'Maillot',
-    title: 'Soin du maillot : Vajacial',
+    kicker: 'Intime',
+    title: 'Rituel intime',
     image: '/Vajacial Le soin intime tendance pour une peau saine et sans imperfections.webp',
     video: '/epilation du maillot.mp4',
     planityServiceSetIds: ['-OvATDed1S_NPHbY0SgB'],
-    intro: 'Le Vajacial est un soin esthétique réalisé sur la zone du pubis après une épilation du maillot intégral. Il aide à apaiser la peau, prévenir les poils incarnés, réduire les imperfections et retrouver une peau plus douce et uniforme.',
+    intro: 'Le Rituel intime est un soin esthétique réalisé sur la zone du pubis après une épilation du maillot intégral. Il aide à apaiser la peau, prévenir les poils incarnés, réduire les imperfections et retrouver une peau plus douce et uniforme.',
     paragraphs: [
       'Nettoyage de la peau, gommage doux, extraction des poils incarnés et impuretés, masque apaisant et purifiant, puis application d’un soin adapté : chaque étape est choisie pour apaiser et embellir cette zone délicate.',
       'Idéal après l’épilation, ce soin convient aux peaux sujettes aux poils incarnés, aux rougeurs, aux petites imperfections et aux taches pigmentaires.',
@@ -145,7 +145,7 @@ const SERVICES = {
       { name: 'Mélanie', note: 5, quote: 'Un rituel complet et respectueux. On sent que la zone intime est traitée avec professionnalisme.' },
     ],
     faqs: [
-      { q: 'L’épilation du maillot est-elle obligatoire avant le soin ?', a: 'Oui, l’épilation du maillot intégral est obligatoire pour bénéficier du Vajacial et obtenir des résultats optimaux.' },
+      { q: 'L’épilation du maillot est-elle obligatoire avant le soin ?', a: 'Oui, l’épilation du maillot intégral est obligatoire pour bénéficier du Rituel intime et obtenir des résultats optimaux.' },
       { q: 'Le soin convient-il aux peaux sensibles ?', a: 'Oui, le protocole est adapté à votre peau et utilise des gestes doux pour apaiser la zone sans agresser.' },
     ],
   },
@@ -300,11 +300,10 @@ const SERVICES = {
 const OTHERS = [
   { slug: 'visage', kicker: 'Éclat', title: 'Soin du visage', image: '/soin visage (2).PNG', video: 'https://www.pexels.com/fr-fr/download/video/9335813/' },
   { slug: 'minceur', kicker: 'Silhouette', title: 'Minceur', image: '/soin-minceur.PNG', video: 'https://www.pexels.com/fr-fr/download/video/32828416/' },
-  { slug: 'regard', kicker: 'Regard', title: 'Beauté du regard', image: '/mey-beauty (6).jpeg', video: 'https://www.pexels.com/fr-fr/download/video/8502623/' },
-  { slug: 'epilation-cire', kicker: 'Épilation', title: 'Épilation à la cire', image: '/epilation-a-la-cire.jpg', video: '/epilation.mp4' },
+  { slug: 'regard', kicker: 'Regard', title: 'Beauté du regard', image: '/mey-beauty (6).jpeg', video: '/beaute regard.mp4' },
+  { slug: 'epilation-cire', kicker: 'Épilation', title: 'Épilation à la cire', image: '/epilation-a-la-cire.jpg', video: '/epilation cire.mp4' },
   { slug: 'epilation-definitive', kicker: 'Haute technologie', title: 'Épilation définitive', image: '', video: '/epilation.mp4' },
-  { slug: 'maillot', kicker: 'Maillot', title: 'Soin du maillot', image: '/Vajacial Le soin intime tendance pour une peau saine et sans imperfections.webp', video: '/epilation du maillot.mp4' },
-  { slug: 'mains', kicker: 'Mains', title: 'Onglerie premium', image: '/meybeauty.jpg', video: '' },
+  { slug: 'maillot', kicker: 'Intime', title: 'Rituel intime', image: '/Vajacial Le soin intime tendance pour une peau saine et sans imperfections.webp', video: '/epilation du maillot.mp4' },
 ];
 
 const TRUST_ITEMS = [

@@ -1,6 +1,7 @@
 import Hero from '../components/Hero.jsx';
 import HashtagBanner from '../components/HashtagBanner.jsx';
 import CategoryGrid from '../components/CategoryGrid.jsx';
+import NoelSection from '../components/NoelSection.jsx';
 import ProductsSection from '../components/ProductsSection.jsx';
 // import LookbookSection from '../components/LookbookSection.jsx';
 import TestimonialsSection from '../components/TestimonialsSection.jsx';
@@ -22,6 +23,7 @@ export default function HomePage() {
       <Hero />
       <HashtagBanner />
       <CategoryGrid />
+      <NoelSection />
       <ProductsSection />
       {/* <LookbookSection /> */}
       <TestimonialsSection />

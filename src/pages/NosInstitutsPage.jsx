@@ -36,19 +36,20 @@ const salon1 = {
   tagline: 'Redonner vie à votre corps.',
   address: '6 Place des Martyrs de Châteaubriand, 91170 Viry-Châtillon',
   phone: '+33 7 49 22 68 01',
-  hours: 'Lun–Jeu 10h–18h, Ven 10h–21h, Sam 9h–17h',
+  hours: 'Lun–Jeu 9h30–19h, Ven 9h30–21h, Sam 9h–17h',
   image: '/mey-beauty%20(1).jpeg',
   planityUrl: 'https://www.planity.com/mey-beauty-91170-viry-chatillon-v8i',
   services: [
-    { name: 'Épilation', price: 'Découvrir', family: 'precision', image: '',  video: '/videos prestations/épilation.mp4', pitch: 'Peau lisse. Dès la première séance.', description: 'Cires douces adaptées à toutes les zones. Résultat impeccable, confort maximal.', planityServiceSetIds: ['-Ol37IE9hHjduXLe5euh'] },
-    { name: 'Épilation définitive', price: 'Découvrir', family: 'precision', image: '',  video: '/videos prestations/épiliation définitive.mp4',  pitch: 'Fini les poils, pour de bon.', description: 'Laser et lumière pulsée pour une réduction durable. Peau nette au quotidien, sans contrainte.', planityServiceSetIds: ['-Ol3CsevbpSXybi9euiF'] },
+    { name: 'Épilation', price: 'Découvrir', family: 'precision', image: '',  video: '/epilation institut.mp4', pitch: 'Peau lisse. Dès la première séance.', description: 'Cires douces adaptées à toutes les zones. Résultat impeccable, confort maximal.', planityServiceSetIds: ['-Ol37IE9hHjduXLe5euh'] },
+    { name: 'Épilation définitive', price: 'Découvrir', family: 'precision', image: '',  video: '/epilation.mp4',  pitch: 'Fini les poils, pour de bon.', description: 'Laser et lumière pulsée pour une réduction durable. Peau nette au quotidien, sans contrainte.', planityServiceSetIds: ['-Ol3CsevbpSXybi9euiF'] },
     { name: 'LPG Cellu M6', price: 'Découvrir', family: 'corps', image: '',  video: '/videos prestations/lpg.mp4', pitch: 'Votre silhouette, sculptée par la technologie.', description: 'Endermologie brevetée pour cibler la cellulite, raffermir la peau et affiner durablement.', planityServiceSetIds: ['-Ol3L_k2ReRgOHI0FJw7'] },
     { name: 'Drainage lymphatique', price: 'Découvrir', family: 'corps', image: '',  video: '/videos prestations/Drainage lymphatique.mp4', pitch: 'Légèreté retrouvée. Corps libéré.', description: 'Massage manuel profond pour éliminer les toxines, activer la circulation et soulager les jambes lourdes.', planityServiceSetIds: ['-Ol3PL-4DWabvYcQlZAx'] },
     { name: 'Madérothérapie', price: 'Découvrir', family: 'corps', image: '', video: '/videos prestations/Madérothérapie.mp4', pitch: 'Le bois sculpte, le corps se transforme.', description: 'Instruments en bois naturel pour déloger la cellulite, modeler les courbes et améliorer la circulation.', planityServiceSetIds: ['-Ol3NxupvdMJITC5AZDH'] },
     { name: 'Soin visage', price: 'Découvrir', family: 'visage', image: '',  video: '/videos prestations/soin du visage.mp4', pitch: 'Votre teint, réveillé.', description: 'Rituel nettoyant, hydratant ou anti-âge personnalisé selon votre type de peau pour une peau lumineuse.', planityServiceSetIds: ['-OnhVQxq7vObvSeJRzMU', '-Ol3GkVAkT6jUeNjS83U'] },
     { name: 'Spray tan', price: 'Découvrir', family: 'visage', image: '',  video: '/videos prestations/spray tan.mp4',  pitch: 'Bronzée. Sans le soleil.', description: 'Hâle doré, uniforme et longue tenue. Sans UV, sans risque, avec un rendu naturel garanti.', planityServiceSetIds: ['-Oqe80X7TxoVeWliJ9FY'] },
     { name: 'Beauté du regard', price: 'Découvrir', family: 'visage', image: '',  video: '/videos prestations/Beauté du Regard.mp4', pitch: "Des yeux qui parlent d'eux-mêmes.", description: 'Coloration, rehaussement et soin des cils et sourcils pour un regard ouvert et intense.', planityServiceSetIds: ['-Ol3UAjBrVUku0PURXqq'] },
-    { name: 'Onglerie', price: 'Découvrir', family: 'visage', image: '',  video: '/videos prestations/onglerie.mp4', pitch: 'Des mains à croquer.', description: 'Manucure, vernis classique ou semi-permanent pour des ongles soignés et des mains impeccables.', planityServiceSetIds: ['-Ol3Ea7M5wyLDv27sgmz'] },
+    { name: 'Onglerie', price: 'Découvrir', family: 'visage', image: '',  video: '/onglerie place du marche.mp4', pitch: 'Des mains à croquer.', description: 'Manucure, vernis classique ou semi-permanent pour des ongles soignés et des mains impeccables.', planityServiceSetIds: ['-Ol3Ea7M5wyLDv27sgmz'] },
+    { name: 'Signature Brows', price: 'Découvrir', family: 'visage', image: '',  video: '/signature brows.mp4', pitch: 'Votre regard devient votre signature.', description: 'Brow lift, rehaussement de cils et powder brows : des sourcils structurés, des cils recourbés et un regard intensément ouvert, sans maquillage.', planityDirect: true, planityDirectUrl: 'https://www.planity.com/signature-brows-ju-mey-beauty-91170-viry-chatillon' },
     // { name: 'Tatouage semi-permanent', price: 'Découvrir', family: 'precision', image: '/Tatouage%20semi-permanent%20%20Le%20secret%20d%27une%20mise%20en%20beaut%C3%A9%20durable%20et%20naturelle.jpg', pitch: 'Réveillée belle. Tous les matins.', description: 'Sourcils, lèvres ou yeux subtilement rehaussés pour une beauté naturelle et durable sans effort.', planityServiceSetIds: ['-Ol35YKLTwrdNnEDQ6wQ'] },
   ],
 };
@@ -58,13 +59,13 @@ const salon2 = {
   name: 'Boulevard Gabriel Péri',
   tagline: "Sublimer vos mains, magnifier votre regard.",
   address: 'Boulevard Gabriel Péri, 91170 Viry-Châtillon',
-  phone: '+33 7 49 22 68 01',
-  hours: 'Lun–Jeu 10h–18h, Ven 10h–21h, Sam 9h–17h',
+  phone: '+33 6 86 77 08 80',
+  hours: 'Lun–Sam 10h–19h',
   image: '/Institut Mey Beauty Boulevard Gabriel Péri.png',
   planityUrl: 'https://www.planity.com/mey-beauty-ongles-beaute-du-regard-91170-viry-chatillon',
   services: [
-    { name: 'Onglerie', price: 'Découvrir', family: 'visage', image: '/meybeauty.jpg',  video: '/videos prestations/onglerie 1.mp4', pitch: 'Des mains sublimées, une finition parfaite.', description: "Manucure, vernis, semi-permanent et nail art pour des mains d'exception.", planityServiceSetIds: ['-Ol3Ea7M5wyLDv27sgmz'] },
-    { name: 'Extensions de cils', price: 'Découvrir', family: 'visage', image: '/beaut%C3%A9%20regard%20(3).PNG',  video: '/videos prestations/Extensions de cils.mp4', pitch: 'Un regard intense. Sans mascara.', description: 'Pose à cils ou volume russe selon votre morphologie pour un regard qui captive.', planityServiceSetIds: ['-Ol3UAjBrVUku0PURXqq'] },
+    { name: 'Onglerie', price: 'Découvrir', family: 'visage', image: '/meybeauty.jpg',  video: '/onglerie gabriel peri.mp4', pitch: 'Des mains sublimées, une finition parfaite.', description: "Manucure, vernis, semi-permanent et nail art pour des mains d'exception.", planityServiceSetIds: ['-Ol3Ea7M5wyLDv27sgmz'], planityDirect: true },
+    { name: 'Extensions de cils', price: 'Découvrir', family: 'visage', image: '/beaut%C3%A9%20regard%20(3).PNG',  video: '/videos prestations/Extensions de cils.mp4', pitch: 'Un regard intense. Sans mascara.', description: 'Pose à cils ou volume russe selon votre morphologie pour un regard qui captive.', planityServiceSetIds: ['-Ol3UAjBrVUku0PURXqq'], planityDirect: true },
   ],
 };
 
@@ -91,7 +92,7 @@ const faqs = [
   { q: 'Comment réserver un créneau ?', a: "Toutes les prestations se réservent en ligne via Planity : vous choisissez l'institut, le soin et le créneau, confirmation immédiate par SMS." },
   { q: 'Puis-je annuler ou modifier mon rendez-vous ?', a: 'Oui, directement depuis votre confirmation Planity, jusqu\u2019à 24h avant votre rendez-vous.' },
   { q: 'Quel institut choisir entre les deux adresses ?', a: 'Place du Marché propose la gamme complète (corps, visage, onglerie). Gabriel Péri est spécialisé onglerie et cils. Le même niveau d\u2019exigence partout.' },
-  { q: 'Faut-il préparer sa peau avant une épilation ou un laser ?', a: 'Un exfoliant doux la veille et une peau non exposée au soleil suffisent : l\u2019équipe vous donne toutes les consignes à la réservation.' },
+  { q: 'Faut-il préparer sa peau avant une épilation ?', a: 'Un exfoliant doux la veille et une peau non exposée au soleil suffisent : l\u2019équipe vous donne toutes les consignes à la réservation.' },
 ];
 
 /* ────────────────────────────────────────────────────
@@ -176,7 +177,7 @@ function Fiche({ service, index, onClick }) {
 /* ────────────────────────────────────────────────────
    Panneau latéral (remplace le bottom-sheet)
 ──────────────────────────────────────────────────── */
-function ServiceDrawer({ service, index, onClose }) {
+function ServiceDrawer({ service, index, salon, onClose }) {
   if (!service) return null;
   const ref = 'N° ' + String(index + 1).padStart(2, '0');
   return (
@@ -221,7 +222,24 @@ function ServiceDrawer({ service, index, onClose }) {
             "{service.pitch}"
           </p>
           <div style={{ flex: 1, minHeight: 0, marginTop: 6, position: 'relative', display: 'flex', flexDirection: 'column' }}>
-            {service.name === 'Onglerie'
+            {service.planityDirect ? (
+              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '12px 8px' }}>
+                <span style={{ fontFamily: FONT_SC, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: 12 }}>Réservation</span>
+                <p style={{ fontFamily: FONT_SERIF, fontSize: 24, lineHeight: 1.35, color: C.ink, margin: '0 0 8px' }}>
+                  Votre moment beauté<br />vous attend.
+                </p>
+                <p style={{ fontFamily: FONT_CORPS, fontSize: 13, color: C.muted, lineHeight: 1.6, margin: '0 0 22px', maxWidth: 300 }}>
+                  Choisissez votre créneau en quelques clics sur la fiche Planity de l'institut {salon?.name}.
+                </p>
+                <a href={service.planityDirectUrl || salon?.planityUrl || planityUrl} target="_blank" rel="noreferrer" className="btn-rdv" style={{ alignSelf: 'center' }}>
+                  Réserver sur Planity <ArrowRight size={14} strokeWidth={2} />
+                </a>
+                <span style={{ fontFamily: FONT_CORPS, fontSize: 11, color: C.muted, opacity: 0.75, marginTop: 14 }}>
+                  <CalendarCheck size={12} style={{ verticalAlign: '-2px', marginRight: 5 }} />
+                  Confirmation immédiate, sans engagement
+                </span>
+              </div>
+            ) : service.name === 'Onglerie'
               ? <PlanityWidget planityKey="-Ol2BFGQkZio5m1QpVIK" />
               : <PlanityWidget serviceSetIds={service.planityServiceSetIds} planityKey={DEFAULT_PLANITY_KEY} />
             }
@@ -269,7 +287,7 @@ function SalonRow({ salon, reverse, onServiceClick }) {
       <p className="ni-fiches-title">Fiches beauté · {salon.name}</p>
       <div className="ni-fiches-grid">
         {visible.map((s, i) => (
-          <Fiche key={s.name} service={s} index={i} onClick={() => onServiceClick(s, i)} />
+          <Fiche key={s.name} service={s} index={i} onClick={() => onServiceClick(s, i, salon)} />
         ))}
       </div>
       {!showAll && salon.services.length > 4 && (
@@ -290,7 +308,7 @@ function Gallery() {
     { img: '/mey-beauty%20(2).jpeg', cap: 'Ambiance', col: 2, row: 1 },
     { img: '/mey beauty.png', cap: 'Cabine', col: 3, row: 1 },
     { img: '/mey-beauty%20(4).jpeg', cap: 'Onglerie', col: 2, row: 2 },
-    { img: '/mey beauty 1.png', cap: 'Accueil', col: 3, row: 2 },
+    { img: '/mey-beauty%20(7).jpeg', cap: 'Accueil', col: 3, row: 2 },
   ];
   return (
     <section className="ni-gallery">
@@ -535,13 +553,16 @@ function StickyMobileCta() {
 export default function NosInstitutsPage() {
   const [activeService, setActiveService] = useState(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeSalon, setActiveSalon] = useState(null);
 
-  function handleServiceClick(service, index) {
+  function handleServiceClick(service, index, salon) {
     setActiveService(service);
     setActiveIndex(index);
+    setActiveSalon(salon || null);
   }
   function handleClose() {
     setActiveService(null);
+    setActiveSalon(null);
   }
 
   return (
@@ -589,7 +610,7 @@ export default function NosInstitutsPage() {
       <StickyMobileCta />
 
       {activeService && (
-        <ServiceDrawer service={activeService} index={activeIndex} onClose={handleClose} />
+        <ServiceDrawer service={activeService} index={activeIndex} salon={activeSalon} onClose={handleClose} />
       )}
 
       <style>{`

@@ -48,9 +48,9 @@ export default function EventsPage() {
 
   const gallery = [
     { src: '/mey-beauty%20(1).jpeg', alt: 'Espace détente Mey Beauty' },
-    { src: '/mey-beauty%20(5).jpeg', alt: 'Ambiance soin entre amies' },
-    { src: '/mey-beauty%20(6).jpeg', alt: 'Rituel beauté privatisable' },
-    { src: '/mey-beauty%20(7).jpeg', alt: 'Institut Mey Beauty' },
+    { src: '/mey-beauty%20(4).jpeg', alt: 'Ambiance soin entre amies' },
+    { src: '/mey-beauty%20(2).jpeg', alt: 'Rituel beauté privatisable' },
+    { src: '/cabine%20soin%20mey%20beauty.png', alt: 'Institut Mey Beauty' },
   ];
 
   return (
@@ -89,7 +89,7 @@ export default function EventsPage() {
               Vos moments d'exception, privés.
             </h2>
             <p className="ev-intro-lead">
-              Que ce soit pour célébrer un EVJF, fêter un anniversaire ou simplement savourer une pause bien-être, notre institut de Viry-Châtillon se transforme selon vos désirs. Dans un cadre chaleureux et raffiné, nos équipes expertes orchestrent chaque détail pour vous offrir une expérience inoubliable, élégante et totalement détendue.
+              Que ce soit pour célébrer un EVJF, fêter un anniversaire ou simplement savourer une pause bien-être, notre institut Place du Marché, au cœur de Viry-Châtillon, se transforme selon vos désirs. Dans un cadre chaleureux et raffiné, nos équipes expertes orchestrent chaque détail pour vous offrir une expérience inoubliable, élégante et totalement détendue.
             </p>
             <p className="ev-intro-text">
               Offrez-vous le luxe d'un accès entièrement privé et d'un service haut de gamme personnalisé. Nous co-créons votre événement idéal en adaptant les soins et les rituels beauté à vos envies, à votre budget ainsi qu'au nombre de vos invitées pour que la magie opère pleinement.

@@ -808,7 +808,7 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
         <aside className="checkout-modal-visual" aria-hidden="true">
           <img
             className="checkout-modal-visual-img"
-            src="https://images.pexels.com/photos/5622859/pexels-photo-5622859.jpeg?auto=compress&cs=tinysrgb&w=800"
+            src="/Panier%20chic%20Mey%20Beauty%20Paris.png"
             alt=""
             loading="lazy"
           />

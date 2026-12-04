@@ -3,6 +3,8 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import RecentPurchaseToast from './components/RecentPurchaseToast.jsx';
 import WishlistWidget from './components/WishlistWidget.jsx';
+import NoelWidget from './components/NoelWidget.jsx';
+import { NOEL_ACTIVE as NOEL_ON } from './data/noel.js';
 import { SkeletonPage } from './components/SkeletonLoader.jsx';
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { ToastProvider } from './context/ToastContext.jsx';
@@ -22,6 +24,7 @@ const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage.jsx'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage.jsx'));
 const CartPage = lazy(() => import('./pages/CartPage.jsx'));
 const EventsPage = lazy(() => import('./pages/EventsPage.jsx'));
+const NoelPage = lazy(() => import('./pages/NoelPage.jsx'));
 const AdminPage = lazy(() => import('./pages/AdminPage.jsx'));
 
 // Skeleton Loader - effet YouTube style shimmer
@@ -38,7 +41,7 @@ export default function App() {
       const isAdminHash = next.startsWith('#admin');
       document.documentElement.style.zoom = isAdminHash ? '100%' : '100%';
 
-      if (next === '#home' || next === '#about' || next === '#legal' || next === '#privacy' || next === '#contact' || next === '#blog' || next.startsWith('#blog-detail') || next.startsWith('#shop') || next === '#instituts' || next.startsWith('#service') || next === '#cart' || next === '#events' || next.startsWith('#product') || next.startsWith('#admin')) {
+      if (next === '#home' || next === '#about' || next === '#legal' || next === '#privacy' || next === '#contact' || next === '#blog' || next.startsWith('#blog-detail') || next.startsWith('#shop') || next === '#instituts' || next.startsWith('#service') || next === '#cart' || next === '#events' || next.startsWith('#rituels-noel') || next === '#rituels-de-noel-mey-beauty' || next.startsWith('#product') || next.startsWith('#admin')) {
         window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
       }
     };
@@ -59,6 +62,7 @@ export default function App() {
   if (hash.startsWith('#service')) page = 'service';
   if (hash === '#cart') page = 'cart';
   if (hash === '#events') page = 'events';
+  if (hash === '#rituels-de-noel-mey-beauty' || hash === '#rituels-noel') page = 'noel';
   if (hash.startsWith('#product')) page = 'product';
   if (hash.startsWith('#admin')) page = 'admin';
 
@@ -94,6 +98,8 @@ export default function App() {
           <CartPage />
         ) : page === 'events' ? (
           <EventsPage />
+        ) : page === 'noel' && NOEL_ON ? (
+          <NoelPage />
         ) : page === 'product' ? (
           <ProductDetailPage />
         ) : page === 'admin' ? (
@@ -103,7 +109,7 @@ export default function App() {
         )}
       </Suspense>
       {isAdmin ? null : <Footer />}
-      {isAdmin ? null : <WishlistWidget />}
+      {isAdmin ? null : <><WishlistWidget /><NoelWidget /></>}
     </ToastProvider>
   );
 }
