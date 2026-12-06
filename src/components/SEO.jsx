@@ -4,7 +4,7 @@ const defaultSEO = {
   title: 'Mey Beauty - Institut de Beauté Viry-Châtillon | Soins Visage & Corps',
   description: 'Institut de beauté Mey Beauty à Viry-Châtillon (Essonne 91). Soins visage, massages relaxants, épilation, onglerie, produits cosmétiques LPG. Réservez votre soin esthétique près de Paris.',
   keywords: 'institut beauté Viry-Châtillon, esthéticienne Essonne 91, soin visage IDF, massage relaxant Ile-de-France, épilation Viry, onglerie Essonne, cosmétiques LPG, maquillage permanent, institut beauté proche Paris, soins esthétiques 91',
-  image: 'https://meybeauty.fr/og-image.jpg',
+  image: 'https://meybeauty.fr/og-image.jpg?v=2',
   url: 'https://meybeauty.fr/',
   type: 'website',
 };
@@ -127,7 +127,7 @@ export function generateLocalBusinessSchema() {
       },
     ],
     priceRange: '€€',
-    image: 'https://meybeauty.fr/og-image.jpg',
+    image: 'https://meybeauty.fr/og-image.jpg?v=2',
     logo: 'https://meybeauty.fr/mey-beauty.png',
     sameAs: ['https://www.instagram.com/mey_beauty91/'],
     areaServed: {
