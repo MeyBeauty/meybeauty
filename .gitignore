@@ -24,3 +24,5 @@ Thumbs.db
 
 # misc
 *.local
+.devin
+.devin/
