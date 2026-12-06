@@ -23,7 +23,8 @@ import SEO from '../components/SEO.jsx';
 import { navigate } from '../router.js';
 
 // Initialize Stripe with publishable key
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
+const stripeKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
+const stripePromise = stripeKey ? loadStripe(stripeKey) : null;
 
 const FREE_SHIPPING_THRESHOLD_CENTS = 6000; // 60,00 € for free shipping
 

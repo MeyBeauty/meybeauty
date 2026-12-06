@@ -3,7 +3,7 @@
  * Production-ready integration using official @stripe/react-stripe-js
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { Lock } from 'lucide-react';
 import { formatPriceEUR } from '../data/products.js';
@@ -24,10 +24,29 @@ const CARD_ELEMENT_OPTIONS = {
   }
 };
 
+const STRIPE_PK = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
+
 export function CardPaymentForm({ amount, isProcessing, setIsProcessing, setErrorMsg, onSuccess, onCancel, customerInfo }) {
   const stripe = useStripe();
   const elements = useElements();
   const [isReady, setIsReady] = useState(false);
+  const [loadTimeout, setLoadTimeout] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoadTimeout(true), 12000);
+    return () => clearTimeout(t);
+  }, []);
+
+  if (!STRIPE_PK) {
+    return (
+      <div className="cart-form">
+        <p style={{ color: '#b91c1c', fontSize: '14px', marginBottom: '12px' }}>
+          Le paiement par carte est indisponible (clé Stripe non configurée). Choisissez un autre mode de paiement ou contactez-nous.
+        </p>
+        <button type="button" className="cart-form-close" onClick={onCancel}>✕</button>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -144,8 +163,10 @@ export function CardPaymentForm({ amount, isProcessing, setIsProcessing, setErro
         </div>
         
         {!isReady && (
-          <div style={{ fontSize: '13px', color: '#8B7355', marginBottom: '12px' }}>
-            Chargement du formulaire...
+          <div style={{ fontSize: '13px', color: loadTimeout ? '#b91c1c' : '#8B7355', marginBottom: '12px' }}>
+            {loadTimeout
+              ? 'Le formulaire de paiement ne charge pas. Vérifiez votre connexion ou désactivez votre bloqueur de publicité, puis réessayez.'
+              : 'Chargement du formulaire...'}
           </div>
         )}
         
