@@ -861,8 +861,9 @@ a { text-decoration: none; color: inherit; }
 }
 .nav-logo img {
   display: block;
-  max-height: 74px;
+  height: 74px;
   width: auto;
+  object-fit: contain;
 }
 .nav-logo span {
   font-family: var(--font-sc);
@@ -8081,8 +8082,7 @@ a { text-decoration: none; color: inherit; }
   .footer-legal { flex-direction: column; gap: 8px; align-items: flex-start; }
   .footer-legal a::before { display: none; }
 
-  .nav-logo { transform: scale(1.28); transform-origin: left center; }
-  .nav-logo img { max-height: 31px; }
+  .nav-logo img { height: 40px; }
 
   .about-hero h1 { font-size: 44px; }
   .about-intro { margin: 64px auto; padding: 0 16px; }
