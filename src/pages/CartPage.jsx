@@ -27,6 +27,21 @@ const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
 
 const FREE_SHIPPING_THRESHOLD_CENTS = 6000; // 60,00 € for free shipping
 
+const CARRIER_LOGOS = {
+  chronopost: '/transporteurs/chronopost.svg',
+  colissimo: '/transporteurs/colissimo.svg',
+  mondial_relay: '/transporteurs/mondial-relay.svg',
+  mondialrelay: '/transporteurs/mondial-relay.svg',
+  gls: '/transporteurs/gls.svg',
+  dpd: '/transporteurs/dpd.svg',
+  ups: '/transporteurs/ups.svg',
+};
+
+function carrierLogoSrc(opt) {
+  const key = String(opt.carrierCode || opt.carrier || '').toLowerCase().replace(/[\s\-]+/g, '_');
+  return CARRIER_LOGOS[key] || opt.logoUrl || '/transporteurs/colis.svg';
+}
+
 export default function CartPage() {
   const { items, removeItem, setQuantity, clearCart } = useCart();
   const { getProductById: getCatalogProductById, loading: catalogLoading } = useCatalog();
@@ -1135,9 +1150,18 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
                           onChange={() => handleShippingOptionSelect(opt)}
                         />
                         <span className="shipping-option-radio" />
-                        {opt.logoUrl && (
-                          <img src={opt.logoUrl} alt={opt.carrier} className="shipping-option-logo" />
-                        )}
+                        <img
+                          src={carrierLogoSrc(opt)}
+                          alt={opt.carrier}
+                          className="shipping-option-logo"
+                          onError={(e) => {
+                            if (!e.currentTarget.src.endsWith('/transporteurs/colis.svg')) {
+                              e.currentTarget.src = '/transporteurs/colis.svg';
+                            } else {
+                              e.currentTarget.style.display = 'none';
+                            }
+                          }}
+                        />
                         <span className="shipping-option-content">
                           <span className="shipping-option-header">
                             <span className="shipping-option-name">{opt.name}</span>
