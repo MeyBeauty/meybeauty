@@ -41,7 +41,7 @@ const stripeBackendPlugin = (env) => ({
           });
         });
 
-        const secretKey = env.VITE_STRIPE_SECRET_KEY || process.env.VITE_STRIPE_SECRET_KEY;
+        const secretKey = env.STRIPE_SECRET_KEY || env.VITE_STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY || process.env.VITE_STRIPE_SECRET_KEY;
         if (!secretKey) {
           res.writeHead(500, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ error: 'Stripe secret key not configured' }));

@@ -506,7 +506,7 @@ function seedAdminPosts() {
         </ul>
 
         <div class="blog-article-img-row">
-          <img src="${img('/massage-corps (1).jpg')}" alt="Massage relaxant" />
+          <img src="${img('/massage-corps (2).jpg')}" alt="Massage relaxant" />
           <img src="${img('/soin visage (2).PNG')}" alt="Ambiance spa" />
         </div>
 
@@ -1961,7 +1961,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
             href="/admin?view=products"
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1200&q=80')",
+                "url('/blog/unsplash-1522335789203.jpg')",
             }}
           >
             <ShoppingBag size={18} />
@@ -1975,7 +1975,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
             href="/admin?view=orders"
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80')",
+                "url('/blog/unsplash-1556742049.jpg')",
             }}
           >
             <ReceiptText size={18} />
@@ -1989,7 +1989,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
             href="/admin?view=blog"
             style={{
               backgroundImage:
-                "url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&q=80')",
+                "url('/blog/unsplash-1455390582262.jpg')",
             }}
           >
             <FileText size={18} />

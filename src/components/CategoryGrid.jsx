@@ -8,7 +8,7 @@ const CATS = [
     title: 'Soin du visage\nSur‑mesure',
     cta: 'Découvrir ce service',
     href: '/service/visage',
-    video: 'https://www.pexels.com/fr-fr/download/video/9335813/',
+    video: '/soin-visage-pexels.mp4',
     image: '',
   },
   {
@@ -18,7 +18,7 @@ const CATS = [
     title: 'Minceur',
     cta: 'Découvrir ce service',
     href: '/service/minceur',
-    video: 'https://www.pexels.com/fr-fr/download/video/32828416/',
+    video: '/minceur-pexels.mp4',
     image: '',
   },
   {

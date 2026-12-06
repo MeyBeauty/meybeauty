@@ -10,7 +10,7 @@ const fallbackPosts = [
     dateLabel: '27 Octobre 2024',
     title: 'Beauté & Spa : rituels bien‑être à adopter',
     excerpt: 'Inspirations spa, gestes experts et conseils pour une peau lumineuse et un esprit apaisé.',
-    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=80',
+    image: '/blog/unsplash-1540555700478.jpg',
     contentHtml: '<p>Votre contenu ici…</p>',
     status: 'published',
   },

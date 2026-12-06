@@ -298,8 +298,8 @@ const SERVICES = {
 };
 
 const OTHERS = [
-  { slug: 'visage', kicker: 'Éclat', title: 'Soin du visage', image: '/soin visage (2).PNG', video: 'https://www.pexels.com/fr-fr/download/video/9335813/' },
-  { slug: 'minceur', kicker: 'Silhouette', title: 'Minceur', image: '/soin-minceur.PNG', video: 'https://www.pexels.com/fr-fr/download/video/32828416/' },
+  { slug: 'visage', kicker: 'Éclat', title: 'Soin du visage', image: '/soin visage (2).PNG', video: '/soin-visage-pexels.mp4' },
+  { slug: 'minceur', kicker: 'Silhouette', title: 'Minceur', image: '/soin-minceur.PNG', video: '/minceur-pexels.mp4' },
   { slug: 'regard', kicker: 'Regard', title: 'Beauté du regard', image: '/mey-beauty (6).jpeg', video: '/beaute regard.mp4' },
   { slug: 'epilation-cire', kicker: 'Épilation', title: 'Épilation à la cire', image: '/epilation-a-la-cire.jpg', video: '/epilation cire.mp4' },
   { slug: 'epilation-definitive', kicker: 'Haute technologie', title: 'Épilation définitive', image: '', video: '/epilation.mp4' },
