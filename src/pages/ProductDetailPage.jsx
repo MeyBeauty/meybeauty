@@ -7,11 +7,10 @@ import { useWishlist } from '../context/WishlistContext.jsx';
 import { usePromotions } from '../context/PromotionsContext.jsx';
 import PromoCountdown from '../components/PromoCountdown.jsx';
 import SEO, { generateProductSchema } from '../components/SEO.jsx';
+import { navigate } from '../router.js';
 
-function parseProductIdFromHash(hash) {
-  const idx = hash.indexOf('?');
-  const query = idx >= 0 ? hash.slice(idx + 1) : '';
-  const params = new URLSearchParams(query);
+function parseProductIdFromLocation() {
+  const params = new URLSearchParams(window.location.search);
   return params.get('id');
 }
 
@@ -90,7 +89,7 @@ export default function ProductDetailPage() {
   const { toggle, isWishlisted } = useWishlist();
   const { products: allProducts, getProductById, loading: catalogLoading } = useCatalog();
   const { getProductPromotion, calculateDiscountedPrice, calculateSavings } = usePromotions();
-  const [productId, setProductId] = useState(() => parseProductIdFromHash(window.location.hash || ''));
+  const [productId, setProductId] = useState(() => parseProductIdFromLocation());
   const product = useMemo(() => (productId ? getProductById(productId) : null), [productId, getProductById, allProducts]);
 
   useEffect(() => {
@@ -137,9 +136,9 @@ export default function ProductDetailPage() {
   const skinType = product?.skinType || '-';
 
   useEffect(() => {
-    const onHash = () => setProductId(parseProductIdFromHash(window.location.hash || ''));
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const onNav = () => setProductId(parseProductIdFromLocation());
+    window.addEventListener('popstate', onNav);
+    return () => window.removeEventListener('popstate', onNav);
   }, []);
 
 
@@ -160,8 +159,8 @@ export default function ProductDetailPage() {
           <section className="page-hero-banner" aria-label="Bannière">
             <h1>Produit</h1>
             <div className="breadcrumb">
-              <a href="#home">Accueil</a><span>/</span>
-              <a href="#shop">Boutique</a><span>/</span>
+              <a href="/">Accueil</a><span>/</span>
+              <a href="/boutique">Boutique</a><span>/</span>
               <span>Produit</span>
             </div>
           </section>
@@ -185,15 +184,15 @@ export default function ProductDetailPage() {
           <section className="page-hero-banner" aria-label="Bannière">
             <h1>Produit</h1>
             <div className="breadcrumb">
-              <a href="#home">Accueil</a><span>/</span>
-              <a href="#shop">Boutique</a><span>/</span>
+              <a href="/">Accueil</a><span>/</span>
+              <a href="/boutique">Boutique</a><span>/</span>
               <span>Produit</span>
             </div>
           </section>
           <section className="pd-notfound" aria-label="Produit introuvable">
             <div className="legal-block">
               <h2>Produit introuvable</h2>
-              <p>Le produit demandé n&apos;existe pas ou n&apos;est plus disponible.<br /><a href="#shop">Retour à la boutique</a></p>
+              <p>Le produit demandé n&apos;existe pas ou n&apos;est plus disponible.<br /><a href="/boutique">Retour à la boutique</a></p>
             </div>
           </section>
         </main>
@@ -209,14 +208,15 @@ export default function ProductDetailPage() {
         keywords={`${product.name}, ${product.category}, ${product.brand}, LPG, cosmétique, soin`}
         image={product.images?.[0]}
         type="product"
+        url={`https://meybeauty.fr/produit?id=${encodeURIComponent(product.id)}`}
         structuredData={productStructuredData}
       />
       <main className="product-detail-page">
         <section className="page-hero-banner" aria-label="Bannière">
           <h1>Produit</h1>
           <div className="breadcrumb">
-            <a href="#home">Accueil</a><span>/</span>
-            <a href="#shop">Boutique</a><span>/</span>
+            <a href="/">Accueil</a><span>/</span>
+            <a href="/boutique">Boutique</a><span>/</span>
             <span>{product.name}</span>
           </div>
         </section>
@@ -418,7 +418,7 @@ export default function ProductDetailPage() {
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       const q = (sidebarSearch || '').trim();
-                      window.location.hash = q ? `#shop?search=${encodeURIComponent(q)}` : '#shop';
+                      navigate(q ? `/boutique?search=${encodeURIComponent(q)}` : '/boutique');
                     }
                   }}
                 />
@@ -427,7 +427,7 @@ export default function ProductDetailPage() {
                   aria-label="Rechercher"
                   onClick={() => {
                     const q = (sidebarSearch || '').trim();
-                    window.location.hash = q ? `#shop?search=${encodeURIComponent(q)}` : '#shop';
+                    navigate(q ? `/boutique?search=${encodeURIComponent(q)}` : '/boutique');
                   }}
                 >
                   <Search size={16} />
@@ -443,7 +443,7 @@ export default function ProductDetailPage() {
                     key={p.id}
                     className="pd-mini-product"
                     onClick={() => {
-                      window.location.hash = `#product?id=${encodeURIComponent(p.id)}`;
+                      navigate(`/produit?id=${encodeURIComponent(p.id)}`);
                       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
                     }}
                   >
@@ -470,7 +470,7 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
               </div>
-              <a className="pd-mini-comment-cta" href="#contact">Nous contacter</a>
+              <a className="pd-mini-comment-cta" href="/contact">Nous contacter</a>
             </div>
           </aside>
         </section>
@@ -484,7 +484,7 @@ export default function ProductDetailPage() {
                 key={p.id}
                 className="pd-related-card"
                 onClick={() => {
-                  window.location.hash = `#product?id=${encodeURIComponent(p.id)}`;
+                  navigate(`/produit?id=${encodeURIComponent(p.id)}`);
                   window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
                 }}
               >

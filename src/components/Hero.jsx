@@ -138,7 +138,7 @@ export default function Hero() {
           <p className="hero-subtitle">{slide.subtitle}</p>
         </div>
 
-        <a href="#about" className="btn-cta">Découvrir</a>
+        <a href="/a-propos" className="btn-cta">Découvrir</a>
         <div className="hero-dots-area" aria-label="Navigation hero">
           <div className="hero-dots">
             {SLIDES.map((s, idx) => (

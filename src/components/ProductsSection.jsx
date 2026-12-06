@@ -4,6 +4,7 @@ import { popularProductIds } from '../data/products.js';
 import { useCatalog } from '../context/CatalogContext.jsx';
 import ProductCard from './ProductCard.jsx';
 import { SkeletonCard } from './SkeletonLoader.jsx';
+import { navigate } from '../router.js';
 
 export default function ProductsSection() {
   useRevealOnScroll('.reveal');
@@ -128,7 +129,7 @@ export default function ProductsSection() {
                 className="products-section-card"
                 onClick={() => {
                   window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-                  window.location.hash = `#product?id=${encodeURIComponent(p.id)}`;
+                  navigate(`/produit?id=${encodeURIComponent(p.id)}`);
                 }}
               />
             </div>
@@ -155,7 +156,7 @@ export default function ProductsSection() {
       ) : null}
 
       <div className="view-all-wrap">
-        <a href="#shop" className="btn-cta">Voir Tout</a>
+        <a href="/boutique" className="btn-cta">Voir Tout</a>
       </div>
     </section>
   );

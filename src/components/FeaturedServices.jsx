@@ -46,7 +46,7 @@ export default function FeaturedServices() {
                 </div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                <a className="featured-service-cta" href="#contact">Réserver maintenant</a>
+                <a className="featured-service-cta" href="/contact">Réserver maintenant</a>
               </div>
             );
           })}

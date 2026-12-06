@@ -24,14 +24,15 @@ export default function ContactPage() {
     <>
       <SEO
         title="Contact & Réservation - Mey Beauty Viry-Châtillon (91)"
-        description="Contactez Mey Beauty institut de beauté à Viry-Châtillon, Essonne (91). Réservez vos soins visage, massages relaxants, épilation. Adresse: 6 Place des Martyrs de Châteaubriand. Tél: 07 49 22 68 01."
+        description="Contactez Mey Beauty institut de beauté à Viry-Châtillon, Essonne (91). Réservez vos soins visage, massages relaxants, épilation. Adresse: 6 Place des Martyrs de Châteaubriant. Tél: 07 49 22 68 01."
         keywords="contact institut beauté Viry-Châtillon, réserver soin visage Essonne 91, esthéticienne Ile-de-France, Mey Beauty adresse téléphone, rendez-vous beauté IDF, salon esthétique Viry"
+        url="https://meybeauty.fr/contact"
       />
       <main className="contact-page">
       <section className="page-hero-banner" aria-label="Bannière">
         <h1>Contact</h1>
         <div className="breadcrumb">
-          <a href="#home">Accueil</a>
+          <a href="/">Accueil</a>
           <span>/</span>
           <span>Contact</span>
         </div>
@@ -77,7 +78,7 @@ export default function ContactPage() {
                   <p className="contact-institut-name">Place du Marché</p>
                   <p className="contact-institut-city">Viry‑Châtillon</p>
                   <p className="contact-institut-address">
-                    6 Place des Martyrs de Châteaubriand, 91170
+                    6 Place des Martyrs de Châteaubriant, 91170
                   </p>
                 </div>
               </div>

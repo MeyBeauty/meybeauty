@@ -4,7 +4,7 @@ const defaultSEO = {
   title: 'Mey Beauty - Institut de Beauté Viry-Châtillon | Soins Visage & Corps',
   description: 'Institut de beauté Mey Beauty à Viry-Châtillon (Essonne 91). Soins visage, massages relaxants, épilation, onglerie, produits cosmétiques LPG. Réservez votre soin esthétique près de Paris.',
   keywords: 'institut beauté Viry-Châtillon, esthéticienne Essonne 91, soin visage IDF, massage relaxant Ile-de-France, épilation Viry, onglerie Essonne, cosmétiques LPG, maquillage permanent, institut beauté proche Paris, soins esthétiques 91',
-  image: 'https://meybeauty.fr/soin%20visage%20(2).PNG',
+  image: 'https://meybeauty.fr/og-image.jpg',
   url: 'https://meybeauty.fr/',
   type: 'website',
 };
@@ -19,8 +19,8 @@ export default function SEO({
   noindex = false,
   structuredData = null,
 }) {
-  const fullTitle = title === defaultSEO.title ? title : `${title} | Mey Beauty Paris`;
-  
+  const fullTitle = title === defaultSEO.title ? title : `${title} | Mey Beauty`;
+
   return (
     <Helmet>
       {/* Primary Meta Tags */}
@@ -30,13 +30,23 @@ export default function SEO({
       <meta name="keywords" content={keywords} />
       <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
       <link rel="canonical" href={url} />
-      
+
+      {/* Local SEO */}
+      <meta name="geo.region" content="FR-91" />
+      <meta name="geo.placename" content="Viry-Châtillon" />
+      <meta name="geo.position" content="48.6681;2.3881" />
+      <meta name="ICBM" content="48.6681, 2.3881" />
+
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:locale" content="fr_FR" />
+      <meta property="og:site_name" content="Mey Beauty" />
       
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />
@@ -72,7 +82,7 @@ export function generateProductSchema(product) {
       price: (product.priceCents / 100).toFixed(2),
       priceCurrency: product.currency || 'EUR',
       availability: 'https://schema.org/InStock',
-      url: `https://meybeauty.fr/#product?id=${product.id}`,
+      url: `https://meybeauty.fr/produit?id=${product.id}`,
     },
     category: product.category,
   };
@@ -91,7 +101,7 @@ export function generateLocalBusinessSchema() {
     email: 'contact@meybeauty.fr',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '6 Place des Martyrs de Châteaubriand',
+      streetAddress: '6 Place des Martyrs de Châteaubriant',
       addressLocality: 'Viry-Châtillon',
       addressRegion: 'Île-de-France',
       postalCode: '91170',
@@ -117,8 +127,9 @@ export function generateLocalBusinessSchema() {
       },
     ],
     priceRange: '€€',
-    image: 'https://meybeauty.fr/soin%20visage%20(2).PNG',
-    sameAs: [],
+    image: 'https://meybeauty.fr/og-image.jpg',
+    logo: 'https://meybeauty.fr/mey-beauty.png',
+    sameAs: ['https://www.instagram.com/mey_beauty91/'],
     areaServed: {
       '@type': 'City',
       name: 'Viry-Châtillon',
@@ -187,16 +198,16 @@ export function generateArticleSchema(post) {
     dateModified: toISOString(post.updatedAt || post.createdAt),
     author: {
       '@type': 'Organization',
-      name: 'Mey Beauty Paris',
+      name: 'Mey Beauty',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Mey Beauty Paris',
+      name: 'Mey Beauty',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://meybeauty.fr/soin visage (2).PNG',
+        url: 'https://meybeauty.fr/mey-beauty.png',
       },
     },
-    url: `https://meybeauty.fr/#blog-detail/${post.slug || post.id}`,
+    url: `https://meybeauty.fr/blog/${post.slug || post.id}`,
   };
 }

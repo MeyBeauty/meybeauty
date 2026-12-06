@@ -26,6 +26,8 @@ import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import { products as catalogProducts, formatPriceEUR } from '../data/products.js';
+import SEO from '../components/SEO.jsx';
+import { navigate } from '../router.js';
 import { auth } from '../firebase/firebase.js';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { isAdminEmail } from '../firebase/adminAllowlist.js';
@@ -760,7 +762,7 @@ function setAdminHash(params) {
     if (!s) return;
     sp.set(k, s);
   });
-  window.location.hash = `#admin?${sp.toString()}`;
+  navigate(`/admin?${sp.toString()}`);
 }
 
 function AdminProductDetail({ product, onBack, onEdit }) {
@@ -1363,11 +1365,11 @@ function AdminBlog({ posts, setPosts, onOpenDetail }) {
   }, [filtered, safePage]);
 
   const openCreate = () => {
-    window.location.hash = '#admin?view=post-edit&id=new';
+    navigate('/admin?view=post-edit&id=new');
   };
 
   const openEdit = (id) => {
-    window.location.hash = `#admin?view=post-edit&id=${encodeURIComponent(id)}`;
+    navigate(`/admin?view=post-edit&id=${encodeURIComponent(id)}`);
   };
 
   const openDetail = (id) => {
@@ -1956,7 +1958,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
         <div className="admin-cards-row">
           <a
             className="admin-mini-card admin-mini-card-media"
-            href="#admin?view=products"
+            href="/admin?view=products"
             style={{
               backgroundImage:
                 "url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1200&q=80')",
@@ -1970,7 +1972,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
           </a>
           <a
             className="admin-mini-card admin-mini-card-media"
-            href="#admin?view=orders"
+            href="/admin?view=orders"
             style={{
               backgroundImage:
                 "url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80')",
@@ -1984,7 +1986,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
           </a>
           <a
             className="admin-mini-card admin-mini-card-media"
-            href="#admin?view=blog"
+            href="/admin?view=blog"
             style={{
               backgroundImage:
                 "url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&q=80')",
@@ -2003,7 +2005,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
         <div className="admin-section">
           <div className="admin-section-header">
             <div className="admin-section-title">Commandes récentes</div>
-            <a className="admin-section-link" href="#admin?view=orders">Tout voir</a>
+            <a className="admin-section-link" href="/admin?view=orders">Tout voir</a>
           </div>
           {recentOrders.length === 0 ? (
             <div className="admin-empty">Aucune commande enregistrée pour le moment.</div>
@@ -2050,7 +2052,7 @@ function AdminDashboard({ products, posts, orders, ordersError, userEmail, onGoP
                 <a
                   key={product.id || product.name}
                   className="admin-dashboard-product-row"
-                  href={product.id ? `#admin?view=product&id=${encodeURIComponent(product.id)}` : '#admin?view=products'}
+                  href={product.id ? `/admin?view=product&id=${encodeURIComponent(product.id)}` : '/admin?view=products'}
                 >
                   <span className="admin-dashboard-rank">{index + 1}</span>
                   <span className="admin-dashboard-product-name">{product.name}</span>
@@ -2200,10 +2202,8 @@ function AdminMaintenanceSection() {
   );
 }
 
-function parseAdminState(hash) {
-  const idx = hash.indexOf('?');
-  const query = idx >= 0 ? hash.slice(idx + 1) : '';
-  const params = new URLSearchParams(query);
+function parseAdminState() {
+  const params = new URLSearchParams(window.location.search);
   return {
     view: params.get('view') || 'dashboard',
     id: params.get('id') || '',
@@ -2212,7 +2212,7 @@ function parseAdminState(hash) {
 }
 
 export default function AdminPage() {
-  const [state, setState] = useState(() => parseAdminState(window.location.hash || ''));
+  const [state, setState] = useState(() => parseAdminState());
   const [products, setProducts] = usePersistentState(LS_PRODUCTS, seedAdminProducts);
   const [posts, setPosts] = usePersistentState(LS_POSTS, seedAdminPosts);
   const [orders, setOrders] = useState([]);
@@ -2225,9 +2225,9 @@ export default function AdminPage() {
   });
 
   useEffect(() => {
-    const onHash = () => setState(parseAdminState(window.location.hash || ''));
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const onNav = () => setState(parseAdminState());
+    window.addEventListener('popstate', onNav);
+    return () => window.removeEventListener('popstate', onNav);
   }, []);
 
   useEffect(() => {
@@ -2405,6 +2405,7 @@ export default function AdminPage() {
 
   return (
     <main className="admin-page" data-theme={theme}>
+      <SEO title="Administration" noindex={true} />
       <AdminAuth onReady={setUser} />
       {!user ? null : (
         <div className="admin-container">
@@ -2431,7 +2432,7 @@ export default function AdminPage() {
                 <a
                   key={it.key}
                   className={`admin-nav-link${view === it.key ? ' active' : ''}${it.disabled ? ' disabled' : ''}`}
-                  href={it.disabled ? undefined : `#admin?view=${encodeURIComponent(it.key)}`}
+                  href={it.disabled ? undefined : `/admin?view=${encodeURIComponent(it.key)}`}
                   onClick={(e) => {
                     if (it.disabled) {
                       e.preventDefault();
@@ -2451,7 +2452,7 @@ export default function AdminPage() {
               <div className="admin-nav-section-title">Site</div>
               <a
                 className="admin-nav-link"
-                href="#home"
+                href="/"
                 onClick={() => setMobileNavOpen(false)}
               >
                 Retour au site

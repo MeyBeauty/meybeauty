@@ -1,70 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  
+
   <!-- Homepage -->
   <url>
     <loc>https://meybeauty.fr/</loc>
-    <lastmod>2026-06-11</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://meybeauty.fr/soin visage (2).PNG</image:loc>
-      <image:title>Institut Mey Beauty Paris - Soins esthétiques premium</image:title>
+      <image:loc>https://meybeauty.fr/og-image.jpg</image:loc>
+      <image:title>Institut Mey Beauty à Viry-Châtillon - Soins esthétiques</image:title>
     </image:image>
   </url>
 
-  <!-- Shop / Products -->
+  <!-- Rituels de Noël (édition limitée) -->
   <url>
-    <loc>https://meybeauty.fr/#rituels-de-noel-mey-beauty</loc>
+    <loc>https://meybeauty.fr/rituels-de-noel</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- Boutique -->
   <url>
-    <loc>https://meybeauty.fr/#shop</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://meybeauty.fr/boutique</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- About -->
+  <!-- Nos Instituts -->
   <url>
-    <loc>https://meybeauty.fr/#about</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://meybeauty.fr/nos-instituts</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- À propos -->
+  <url>
+    <loc>https://meybeauty.fr/a-propos</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Blog -->
   <url>
-    <loc>https://meybeauty.fr/#blog</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://meybeauty.fr/blog</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Contact -->
+  <!-- Événements / Privatisation -->
   <url>
-    <loc>https://meybeauty.fr/#contact</loc>
-    <lastmod>2026-06-11</lastmod>
+    <loc>https://meybeauty.fr/evenements</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <!-- Legal -->
+  <!-- Contact -->
   <url>
-    <loc>https://meybeauty.fr/#legal</loc>
-    <lastmod>2026-06-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://meybeauty.fr/contact</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
-  <!-- Privacy -->
+  <!-- Prestations -->
   <url>
-    <loc>https://meybeauty.fr/#privacy</loc>
-    <lastmod>2026-06-11</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <loc>https://meybeauty.fr/service/visage</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://meybeauty.fr/service/minceur</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://meybeauty.fr/service/regard</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://meybeauty.fr/service/maillot</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://meybeauty.fr/service/mains</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://meybeauty.fr/service/epilation-cire</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://meybeauty.fr/service/epilation-definitive</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://meybeauty.fr/service/epilation</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
 </urlset>

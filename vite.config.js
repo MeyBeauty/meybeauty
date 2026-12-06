@@ -60,7 +60,7 @@ const stripeBackendPlugin = (env) => ({
           payment_method: paymentMethodId,
           confirmation_method: 'manual',
           confirm: true,
-          return_url: 'http://localhost:5173/cart',
+          return_url: 'http://localhost:5173/panier',
           description: description || 'Commande Mey Beauty',
           metadata: {
             order_id: `MEY-${Date.now()}`,
@@ -492,7 +492,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, __dirname, '');
   
   return {
-    base: './',
+    base: '/',
     resolve: {
       dedupe: ['react', 'react-dom']
     },

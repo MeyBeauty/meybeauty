@@ -20,6 +20,7 @@ import { loadStripe } from '@stripe/stripe-js';
 import { CardPaymentForm } from '../components/StripeCardForm.jsx';
 import { createOrder, decrementProductStock } from '../firebase/collections.js';
 import SEO from '../components/SEO.jsx';
+import { navigate } from '../router.js';
 
 // Initialize Stripe with publishable key
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY);
@@ -213,13 +214,14 @@ export default function CartPage() {
         title="Panier - Commande Cosmétiques LPG | Mey Beauty Viry-Châtillon"
         description="Finalisez votre commande de cosmétiques LPG à Viry-Châtillon (91). Paiement sécurisé par carte ou PayPal. Retrait en institut ou livraison en Ile-de-France."
         keywords="panier cosmétiques Viry-Châtillon, commande LPG Essonne 91, paiement sécurisé beauté, achat soins visage IDF, boutique en ligne beauté Ile-de-France"
+        url="https://meybeauty.fr/panier"
         noindex={true}
       />
       <main className="cart-page">
       <section className="page-hero-banner" aria-label="Bannière">
         <h1>Panier</h1>
         <div className="breadcrumb">
-          <a href="#home">Accueil</a>
+          <a href="/">Accueil</a>
           <span>/</span>
           <span>Panier</span>
         </div>
@@ -241,7 +243,7 @@ export default function CartPage() {
                     <p>
                       Ajoute des produits depuis la boutique.
                       <br />
-                      <a href="#shop">Aller à la boutique</a>
+                      <a href="/boutique">Aller à la boutique</a>
                     </p>
                   </>
                 )}
@@ -335,7 +337,7 @@ export default function CartPage() {
                 <button type="button" className="cart-clear" onClick={clearCart}>
                   Vider le panier
                 </button>
-                <a className="cart-back" href="#shop">
+                <a className="cart-back" href="/boutique">
                   Continuer mes achats
                 </a>
               </div>
@@ -387,7 +389,7 @@ export default function CartPage() {
                 {paidAmount > 0 && totalSavings > 0 && (
                   <p className="cart-success-savings">Vous avez économisé {formatPriceEUR(totalSavings)}</p>
                 )}
-                <button className="cart-success-btn" onClick={() => { setOrderComplete(false); window.location.href = '#shop'; }}>
+                <button className="cart-success-btn" onClick={() => { setOrderComplete(false); navigate('/boutique'); }}>
                   Continuer mes achats <ArrowRight size={16} />
                 </button>
               </div>
@@ -1082,7 +1084,7 @@ function CheckoutModal({ amount, subtotalCents, shippingCents, totalSavings, cus
                         <span className="pickup-inst-radio" />
                         <div className="pickup-inst-text">
                           <strong>Mey Beauty · Place du Marché</strong>
-                          <span>6 Place des Martyrs de Châteaubriand, 91170 Viry-Châtillon</span>
+                          <span>6 Place des Martyrs de Châteaubriant, 91170 Viry-Châtillon</span>
                         </div>
                       </label>
                       <label className={`pickup-institute-item${shippingInfo.pickupLocation === 'Mey Beauty · Boulevard Gabriel Péri' ? ' selected' : ''}`}>

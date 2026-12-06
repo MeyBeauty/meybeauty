@@ -34,7 +34,7 @@ const salon1 = {
   id: 'place-du-marche',
   name: 'Place du Marché',
   tagline: 'Redonner vie à votre corps.',
-  address: '6 Place des Martyrs de Châteaubriand, 91170 Viry-Châtillon',
+  address: '6 Place des Martyrs de Châteaubriant, 91170 Viry-Châtillon',
   phone: '+33 7 49 22 68 01',
   hours: 'Lun–Jeu 9h30–19h, Ven 9h30–21h, Sam 9h–17h',
   image: '/mey-beauty%20(1).jpeg',
@@ -571,6 +571,7 @@ export default function NosInstitutsPage() {
         title="Nos Instituts · Mey Beauty | Viry-Châtillon (91)"
         description="Découvrez les deux instituts Mey Beauty à Viry-Châtillon : épilation, LPG, soins visage, onglerie, extensions de cils. Réservez en ligne sur Planity."
         keywords="institut beauté Viry-Châtillon, Mey Beauty 91, épilation, soin visage, LPG, onglerie, extensions de cils, drainage lymphatique"
+        url="https://meybeauty.fr/nos-instituts"
       />
       <GlobalKeyframes />
 
@@ -580,7 +581,7 @@ export default function NosInstitutsPage() {
         <section className="about-hero" aria-label="Nos instituts">
           <h1>Nos instituts</h1>
           <div className="about-breadcrumb">
-            <a href="#home">Accueil</a>
+            <a href="/">Accueil</a>
             <span>/</span>
             <span>Nos instituts</span>
           </div>

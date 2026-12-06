@@ -3,11 +3,10 @@ import { useCatalog } from '../context/CatalogContext.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import SEO from '../components/SEO.jsx';
 import { SkeletonCard } from '../components/SkeletonLoader.jsx';
+import { navigate } from '../router.js';
 
-function parseSearchFromHash(hash) {
-  const idx = hash.indexOf('?');
-  const query = idx >= 0 ? hash.slice(idx + 1) : '';
-  const params = new URLSearchParams(query);
+function parseSearchFromLocation() {
+  const params = new URLSearchParams(window.location.search);
   return (params.get('search') || '').trim();
 }
 
@@ -20,13 +19,13 @@ export default function ShopPage() {
   const [activeTag, setActiveTag] = useState('');
   const [page, setPage] = useState(1);
   const pageSize = 6;
-  const [search, setSearch] = useState(() => parseSearchFromHash(window.location.hash || ''));
+  const [search, setSearch] = useState(() => parseSearchFromLocation());
   const [priceRange, setPriceRange] = useState(130);
 
   useEffect(() => {
-    const onHash = () => setSearch(parseSearchFromHash(window.location.hash || ''));
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const onNav = () => setSearch(parseSearchFromLocation());
+    window.addEventListener('popstate', onNav);
+    return () => window.removeEventListener('popstate', onNav);
   }, []);
 
   const categories = useMemo(() => {
@@ -124,12 +123,13 @@ export default function ShopPage() {
         title="Boutique Cosmétiques - LPG & Produits Beauté | Mey Beauty 91"
         description="Boutique de cosmétiques premium LPG à Viry-Châtillon (91). Crèmes visage et corps, compléments alimentaires, soins minceur. Retrait en institut ou livraison en Ile-de-France."
         keywords="boutique cosmétiques Viry-Châtillon, produits LPG Essonne 91, crème anti-cellulite, soin visage IDF, compléments alimentaires beauté, achat cosmétiques Ile-de-France, institut beauté boutique 91"
+        url="https://meybeauty.fr/boutique"
       />
       <main className="shop-page">
       <section className="page-hero-banner" aria-label="Bannière">
         <h1>Boutique</h1>
         <div className="breadcrumb">
-          <a href="#home">Accueil</a>
+          <a href="/">Accueil</a>
           <span>/</span>
           <span>Boutique</span>
         </div>
@@ -148,7 +148,7 @@ export default function ShopPage() {
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     const q = (search || '').trim();
-                    window.location.hash = q ? `#shop?search=${encodeURIComponent(q)}` : '#shop';
+                    navigate(q ? `/boutique?search=${encodeURIComponent(q)}` : '/boutique');
                   }
                 }}
               />
@@ -157,7 +157,7 @@ export default function ShopPage() {
                 aria-label="Rechercher"
                 onClick={() => {
                   const q = (search || '').trim();
-                  window.location.hash = q ? `#shop?search=${encodeURIComponent(q)}` : '#shop';
+                  navigate(q ? `/boutique?search=${encodeURIComponent(q)}` : '/boutique');
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -268,7 +268,7 @@ export default function ShopPage() {
                           setActiveCategory('');
                           setActiveTag('');
                           setPriceRange(priceBounds.max);
-                          window.location.hash = '#shop';
+                          navigate('/boutique');
                         }}
                       >
                         Réinitialiser la recherche
@@ -283,7 +283,7 @@ export default function ShopPage() {
                     className="shop-product-card unified"
                     onClick={() => {
                       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-                      window.location.hash = `#product?id=${encodeURIComponent(p.id)}`;
+                      navigate(`/produit?id=${encodeURIComponent(p.id)}`);
                     }}
                   />
                 ))}

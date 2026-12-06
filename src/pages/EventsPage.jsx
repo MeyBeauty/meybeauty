@@ -59,6 +59,7 @@ export default function EventsPage() {
         title="Événements & Privatisation - Mey Beauty | Viry-Châtillon (91)"
         description="Privatisez l’institut Mey Beauty à Viry-Châtillon pour vos EVJF, anniversaires et moments entre amies. Forfaits sur mesure, ambiance élégante et soins personnalisés."
         keywords="privatisation institut beauté Viry-Châtillon, EVJF Mey Beauty 91, anniversaire spa entre amies, forfait bien-être Essonne, privatisation salon esthétique"
+        url="https://meybeauty.fr/evenements"
       />
       <main className="events-page">
 
@@ -66,7 +67,7 @@ export default function EventsPage() {
         <section className="events-hero" aria-label="Moments privilégiés">
           <h1>Moments privilégiés</h1>
           <div className="events-breadcrumb">
-            <a href="#home">Accueil</a>
+            <a href="/">Accueil</a>
             <span>/</span>
             <span>Événements & Privatisation</span>
           </div>
@@ -99,7 +100,7 @@ export default function EventsPage() {
                 <PhoneCall size={15} strokeWidth={1.8} />
                 Nous appeler
               </a>
-              <a className="ev-btn-ghost" href="#contact">
+              <a className="ev-btn-ghost" href="/contact">
                   Laisser nous un message
               </a>
             </div>
@@ -180,7 +181,7 @@ export default function EventsPage() {
               <span className="ev-contact-icon"><MapPin size={18} strokeWidth={1.6} /></span>
               <div>
                 <div className="ev-contact-label">Adresse</div>
-                <span>6 Place des Martyrs de Châteaubriand, 91170 Viry-Châtillon</span>
+                <span>6 Place des Martyrs de Châteaubriant, 91170 Viry-Châtillon</span>
               </div>
             </div>
           </div>

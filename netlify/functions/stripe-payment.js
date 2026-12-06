@@ -160,7 +160,7 @@ export const handler = async (event) => {
     });
     
     // Create PaymentIntent
-    const returnUrl = process.env.URL ? `${process.env.URL}/cart` : 'http://localhost:5173/cart';
+    const returnUrl = process.env.URL ? `${process.env.URL}/panier` : 'http://localhost:5173/panier';
     
     const paymentIntent = await stripe.paymentIntents.create({
       amount: validated.amount,

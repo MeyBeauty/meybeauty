@@ -5,15 +5,16 @@ export default function LegalPage() {
     <>
       <SEO
         title="Mentions Légales"
-        description="Mentions légales de Mey Beauty Paris. Éditeur du site, directeur de publication, hébergeur et propriété intellectuelle."
-        keywords="mentions légales, Mey Beauty, conditions d'utilisation"
+        description="Mentions légales de Mey Beauty, institut de beauté à Viry-Châtillon (91). Éditeur du site, hébergeur, propriété intellectuelle, médiation."
+        keywords="mentions légales, Mey Beauty, SAS, Viry-Châtillon, conditions d'utilisation"
+        url="https://meybeauty.fr/mentions-legales"
         noindex={true}
       />
       <main className="legal-page">
       <section className="page-hero-banner" aria-label="Mentions légales">
         <h1>Mentions légales</h1>
         <div className="breadcrumb">
-          <a href="#home">Accueil</a>
+          <a href="/">Accueil</a>
           <span>/</span>
           <span>Mentions légales</span>
         </div>
@@ -23,32 +24,37 @@ export default function LegalPage() {
         <div className="legal-block">
           <h2>1. Éditeur du site</h2>
           <p>
-            Le présent site internet est édité par <strong>Mey Beauty</strong> (ci‑après « l’Éditeur »),
-            exploitant un institut de beauté.
-            <br />Adresse : 6 Place des Martyrs de Châteaubriand, 91170 Viry‑Châtillon, France.
+            Le présent site internet est édité par <strong>MEY BEAUTY</strong>,
+            société par actions simplifiée (SAS) au capital social de 1 000 €,
+            immatriculée au Registre du Commerce et des Sociétés d’Évry
+            sous le numéro 914 292 271 (SIRET siège : 914 292 271 00014).
+            <br />Numéro de TVA intracommunautaire : FR65914292271.
+            <br />Code APE : 9602B — Soins de beauté.
+            <br />
+            <br />Siège social : 14 Boulevard Gabriel Péri, 91170 Viry‑Châtillon, France.
+            <br />Établissement : 6 Place des Martyrs de Châteaubriant, 91170 Viry‑Châtillon, France.
             <br />Téléphone : +33 7 49 22 68 01.
             <br />E‑mail : contact@meybeauty.fr.
-            <br />Toute correspondance relative au site (réclamation, demande d’information, exercice de droits)
-            doit être adressée en priorité par e‑mail afin d’assurer un traitement rapide et traçable.
           </p>
         </div>
 
         <div className="legal-block">
-          <h2>2. Directeur de la publication</h2>
+          <h2>2. Directrice de la publication</h2>
           <p>
-            Le directeur de la publication est l’Éditeur.
-            <br />Le responsable de la rédaction et de la mise à jour des contenus est également l’Éditeur,
-            sauf mention contraire.
+            La directrice de la publication est <strong>Madame Mélanie Caldara</strong>,
+            en sa qualité de Présidente de la société MEY BEAUTY.
           </p>
         </div>
 
         <div className="legal-block">
-          <h2>3. Hébergement</h2>
+          <h2>3. Hébergement et nom de domaine</h2>
           <p>
-            Le site est hébergé par un prestataire tiers.
-            <br />Conformément à l’article 6, I, 2° de la loi n° 2004‑575 du 21 juin 2004 pour la confiance
-            dans l’économie numérique (LCEN), l’identité de l’hébergeur peut être communiquée sur demande
-            légitime et dans la mesure permise par la réglementation.
+            Le site est déployé et hébergé par <strong>Vercel Inc.</strong>,
+            440 N Barranca Ave #4133, Covina, CA 91723, États‑Unis — site : vercel.com.
+            <br />Le nom de domaine meybeauty.fr est enregistré auprès de <strong>Hostinger International Ltd</strong>
+            (hostinger.fr).
+            <br />Les données du site (produits, commandes, contenus) sont stockées par
+            <strong> Google Firebase (Google Cloud)</strong>, dans le cadre de garanties conformes au RGPD.
           </p>
         </div>
 
@@ -97,7 +103,8 @@ export default function LegalPage() {
         <div className="legal-block">
           <h2>7. Liens hypertextes</h2>
           <p>
-            Le site peut contenir des liens vers des sites tiers. Ces liens sont fournis pour faciliter la navigation.
+            Le site peut contenir des liens vers des sites tiers (Planity, réseaux sociaux, prestataires de paiement).
+            Ces liens sont fournis pour faciliter la navigation.
             L’Éditeur n’exerce aucun contrôle sur ces sites et ne peut être tenu responsable de leur contenu,
             de leurs pratiques ou de leur disponibilité.
             <br />La création de liens hypertextes vers le site est autorisée sous réserve qu’elle ne porte pas atteinte
@@ -109,10 +116,11 @@ export default function LegalPage() {
         <div className="legal-block">
           <h2>8. Cookies et traceurs</h2>
           <p>
-            Le site utilise des cookies et traceurs pour améliorer l'expérience utilisateur, analyser la fréquentation
-            et assurer le fonctionnement des services (panier, authentification). L'utilisateur peut configurer son
-            navigateur pour refuser les cookies, cependant certaines fonctionnalités pourraient alors être dégradées.
-            <br />Pour plus d'informations, consultez notre Politique de confidentialité et notre gestionnaire de cookies.
+            Le site utilise le stockage local de votre navigateur et des traceurs pour assurer le fonctionnement
+            du panier, de la liste de favoris et de vos préférences. Les traceurs non essentiels sont déposés
+            uniquement avec votre consentement, recueilli via le bandeau affiché lors de votre première visite.
+            <br />Vous pouvez modifier vos choix à tout moment depuis notre <a href="/politique-de-confidentialite">Politique de confidentialité</a>.
+            Pour plus d’informations, consultez notre <a href="/politique-de-confidentialite">Politique de confidentialité</a>.
           </p>
         </div>
 
@@ -120,41 +128,42 @@ export default function LegalPage() {
           <h2>9. Données personnelles et RGPD</h2>
           <p>
             Les données personnelles collectées sur ce site sont traitées conformément au Règlement Général sur la
-            Protection des Données (RGPD) et à la loi Informatique et Libertés modifiée. Les utilisateurs disposent de
-            droits d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de leurs
-            données. Pour exercer ces droits ou pour toute question relative aux données personnelles, contactez-nous
-            à l'adresse : privacy@meybeauty.fr ou par courrier à l'adresse de l'Éditeur.
-            <br />Pour plus de détails, consultez notre Politique de confidentialité dédiée.
+            Protection des Données (RGPD) et à la loi Informatique et Libertés modifiée. Vous disposez de
+            droits d’accès, de rectification, d’effacement, de limitation, d’opposition, de portabilité et du droit
+            de définir des directives relatives au sort de vos données après votre décès.
+            <br />Pour exercer ces droits : contact@meybeauty.fr ou courrier à l’adresse du siège social,
+            en joignant un justificatif d’identité.
+            <br />Pour plus de détails, consultez notre <a href="/politique-de-confidentialite">Politique de confidentialité</a>.
           </p>
         </div>
 
         <div className="legal-block">
           <h2>10. Conditions de vente et paiement</h2>
           <p>
-            Les produits et services proposés sur le site sont soumis aux conditions générales de vente (CGV) disponibles
-            sur simple demande. Les prix sont indiqués en euros TTC. Les paiements sont sécurisés via Stripe et PayPal,
-            conformément aux standards PCI-DSS. L'Éditeur se réserve le droit de modifier ses prix à tout moment, les
-            produits étant facturés sur la base des tarifs en vigueur au moment de la validation de la commande.
+            Les produits vendus sur le site sont soumis à nos <a href="/cgv">Conditions Générales de Vente (CGV)</a>,
+            consultables en ligne avant toute commande. Les prix sont indiqués en euros TTC.
+            Les paiements sont sécurisés via Stripe et PayPal, conformément aux standards PCI‑DSS.
           </p>
         </div>
 
         <div className="legal-block">
           <h2>11. Livraison et rétractation</h2>
           <p>
-            Les délais et modalités de livraison sont précisés lors de la commande. Conformément aux articles L.221-18
-            et suivants du Code de la consommation, le client dispose d'un droit de rétractation de 14 jours à compter
-            de la réception des produits pour les commandes en ligne. Ce droit ne s'applique pas aux produits descellés
-            après livraison ni aux prestations de services déjà consommées.
+            Les modalités de livraison sont détaillées dans nos <a href="/cgv">CGV</a>.
+            Conformément aux articles L.221‑18 et suivants du Code de la consommation, le client dispose d’un
+            droit de rétractation de 14 jours à compter de la réception des produits, sauf exceptions légales
+            (produits descellés après livraison ne pouvant être renvoyés pour des raisons d’hygiène,
+            prestations de soins déjà exécutées).
           </p>
         </div>
 
         <div className="legal-block">
-          <h2>12. Médiation et règlement des litiges</h2>
+          <h2>12. Médiation de la consommation</h2>
           <p>
-            En cas de litige, le consommateur peut recourir gratuitement à un médiateur de la consommation. L'Éditeur
-            adhère au code de médiation suivant : [Nom du médiateur à préciser]. À défaut d'accord amiable, le consommateur
-            peut également soumettre son litige via la plateforme de règlement en ligne des litiges de l'UE (RLL) :
-            <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>.
+            Conformément aux articles L.611‑1 et suivants du Code de la consommation, en cas de litige non résolu
+            auprès de notre service client, le consommateur peut recourir gratuitement au médiateur :
+            <br /><strong>CM2C</strong> — Centre de la Médiation de la Consommation de Conciliateurs de Justice,
+            14 rue Saint Jean, 75017 Paris — site : <a href="https://www.cm2c.net" target="_blank" rel="noopener noreferrer">www.cm2c.net</a>.
           </p>
         </div>
 
@@ -162,24 +171,25 @@ export default function LegalPage() {
           <h2>13. Droit applicable et juridiction compétente</h2>
           <p>
             Les présentes mentions légales sont régies par le droit français.
-            <br />En cas de litige, et à défaut de résolution amiable, les tribunaux français territorialement compétents
-            seront seuls compétents, sous réserve des règles impératives applicables au consommateur (tribunal du domicile
-            du consommateur en cas de litige avec un professionnel).
+            <br />En cas de litige, et à défaut de résolution amiable ou de médiation, les tribunaux français
+            territorialement compétents seront saisis, sous réserve des règles impératives applicables
+            au consommateur.
           </p>
         </div>
 
         <div className="legal-block">
           <h2>14. Mise à jour</h2>
           <p>
-            Les présentes mentions légales ont été mises à jour le 7 mai 2026.
-            <br />L'Éditeur se réserve le droit de les modifier à tout moment. Les utilisateurs sont invités à les consulter
+            Les présentes mentions légales ont été mises à jour le 6 décembre 2026.
+            <br />L’Éditeur se réserve le droit de les modifier à tout moment. Les utilisateurs sont invités à les consulter
             régulièrement pour prendre connaissance des éventuelles modifications.
           </p>
         </div>
 
         <div className="legal-actions">
-          <a className="btn-cta" href="#home">Retour à l'accueil</a>
-          <a className="btn-outline" href="#privacy">Politique de confidentialité</a>
+          <a className="btn-cta" href="/">Retour à l'accueil</a>
+          <a className="btn-outline" href="/politique-de-confidentialite">Politique de confidentialité</a>
+          <a className="btn-outline" href="/cgv">Conditions générales de vente</a>
         </div>
       </section>
     </main>

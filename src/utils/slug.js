@@ -12,25 +12,21 @@ export function generateSlug(title) {
     .replace(/-+/g, '-'); // Remove consecutive hyphens
 }
 
-export function parseSlugFromHash(hash) {
-  // New path-style format: #blog-detail/slug-name
-  const pathMatch = hash.match(/#blog-detail\/(.+)/);
+export function parseSlugFromLocation() {
+  // Path-style : /blog/slug-name
+  const pathMatch = window.location.pathname.match(/^\/blog\/(.+)/);
   if (pathMatch) {
-    const slug = decodeURIComponent(pathMatch[1]);
+    const slug = decodeURIComponent(pathMatch[1].split('?')[0]);
     return { type: 'slug', value: slug };
   }
-  
-  // Legacy query format: #blog-detail?slug=xxx or #blog-detail?id=xxx
-  const idx = hash.indexOf('?');
-  const query = idx >= 0 ? hash.slice(idx + 1) : '';
-  const params = new URLSearchParams(query);
-  
+
+  // Query format : /blog?slug=xxx ou /blog?id=xxx
+  const params = new URLSearchParams(window.location.search);
   const slug = params.get('slug');
   if (slug) return { type: 'slug', value: slug };
-  
   const id = params.get('id');
   if (id) return { type: 'id', value: id };
-  
+
   return null;
 }
 
@@ -58,7 +54,7 @@ export function findPostBySlugOrId(posts, identifier) {
 }
 
 export function buildPostUrl(post) {
-  if (!post) return '#blog';
+  if (!post) return '/blog';
   const slug = post.slug || generateSlug(post.title);
-  return `#blog-detail/${encodeURIComponent(slug)}`;
+  return `/blog/${encodeURIComponent(slug)}`;
 }

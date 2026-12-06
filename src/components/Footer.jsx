@@ -4,7 +4,7 @@ export default function Footer() {
       <div className="footer-top">
         <div className="footer-brand">
           <div style={{ marginBottom: 16 }}>
-            <a href="#home" aria-label="Aller à l’accueil">
+            <a href="/" aria-label="Aller à l’accueil">
               <img src="/mey-beauty.png" alt="Mey Beauty" style={{ width: 150, height: 'auto' }} />
             </a>
           </div>
@@ -16,24 +16,24 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Navigation</h4>
           <ul>
-            <li><a href="#home">Accueil</a></li>
-            <li><a href="#instituts">Nos Instituts</a></li>
-            <li><a href="#shop">Boutique</a></li>
-            <li><a href="#blog">Blog</a></li>
-<li><a href="#events">Evènements</a></li>
-            <li><a href="#about">À Propos</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="/">Accueil</a></li>
+            <li><a href="/nos-instituts">Nos Instituts</a></li>
+            <li><a href="/boutique">Boutique</a></li>
+            <li><a href="/blog">Blog</a></li>
+<li><a href="/evenements">Evènements</a></li>
+            <li><a href="/a-propos">À Propos</a></li>
+            <li><a href="/contact">Contact</a></li>
           </ul>
         </div>
 
         <div className="footer-col">
           <h4>Coordonnées</h4>
           <ul>
-            <li><a href="#contact">+33 7 49 22 68 01</a></li>
-            <li><a href="#contact">contact@meybeauty.fr</a></li>
+            <li><a href="/contact">+33 7 49 22 68 01</a></li>
+            <li><a href="/contact">contact@meybeauty.fr</a></li>
             <li>
-              <a href="#contact">
-                6 Place des Martyrs de Châteaubriand
+              <a href="/contact">
+                6 Place des Martyrs de Châteaubriant
                 <br />91170 Viry‑Châtillon
               </a>
             </li>
@@ -56,17 +56,19 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Légal</h4>
           <ul>
-            <li><a href="#legal">Mentions Légales</a></li>
-            <li><a href="#privacy">Politique de Confidentialité</a></li>
+            <li><a href="/mentions-legales">Mentions Légales</a></li>
+            <li><a href="/politique-de-confidentialite">Politique de Confidentialité</a></li>
+            <li><a href="/cgv">Conditions Générales de Vente</a></li>
           </ul>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <div className="footer-copy">© {new Date().getFullYear()} Mey Beauty Paris. Tous droits réservés.</div>
+        <div className="footer-copy">© {new Date().getFullYear()} Mey Beauty. Tous droits réservés.</div>
         <div className="footer-legal">
-          <a href="#legal">Mentions Légales</a>
-          <a href="#privacy">Politique de Confidentialité</a>
+          <a href="/mentions-legales">Mentions Légales</a>
+          <a href="/politique-de-confidentialite">Politique de Confidentialité</a>
+          <a href="/cgv">CGV</a>
         </div>
       </div>
     </footer>

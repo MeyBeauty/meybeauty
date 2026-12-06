@@ -14,14 +14,14 @@ export default function BlogPage() {
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    const hash = String(window.location.hash || '');
-    if (!hash.startsWith('#blog')) return;
-    const idx = hash.indexOf('?');
-    if (idx < 0) return;
-    const qs = hash.slice(idx + 1);
-    const params = new URLSearchParams(qs);
-    const q = params.get('search');
-    if (q) setQuery(String(q));
+    const readSearch = () => {
+      if (window.location.pathname !== '/blog') return;
+      const q = new URLSearchParams(window.location.search).get('search');
+      if (q) setQuery(String(q));
+    };
+    readSearch();
+    window.addEventListener('popstate', readSearch);
+    return () => window.removeEventListener('popstate', readSearch);
   }, []);
 
   const filtered = useMemo(() => {
@@ -66,12 +66,13 @@ export default function BlogPage() {
         title="Blog Beauté - Conseils Soins Visage & Bien-être | Mey Beauty 91"
         description="Blog beauté de Mey Beauty Viry-Châtillon (91). Conseils soins visage, massages bien-être, astuces épilation et tendances beauté en Essonne et Ile-de-France."
         keywords="blog beauté Viry-Châtillon, conseils soins visage Essonne 91, massage bien-être IDF, astuces épilation Ile-de-France, tendances beauté 91, institut beauté conseils"
+        url="https://meybeauty.fr/blog"
       />
       <main className="blog-page">
       <section className="page-hero-banner" aria-label="Bannière">
         <h1>Blog</h1>
         <div className="breadcrumb">
-          <a href="#home">Accueil</a>
+          <a href="/">Accueil</a>
           <span>/</span>
           <span>Blog</span>
         </div>

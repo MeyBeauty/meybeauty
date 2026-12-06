@@ -8,7 +8,7 @@ export default function AnnounceBar() {
         Commandes : +33 7 49 22 68 01
       </div>
       {new Date() < new Date('2027-02-01T00:00:00') ? (
-        <a href="#rituels-de-noel-mey-beauty" className="promo noel-announce" aria-label="Découvrir les Rituels de Noël">
+        <a href="/rituels-de-noel" className="promo noel-announce" aria-label="Découvrir les Rituels de Noël">
           <img src="/pere-noel.png" alt="" />
           <span className="noel-marquee" aria-hidden="true">
             <span className="noel-marquee-track">
@@ -21,7 +21,7 @@ export default function AnnounceBar() {
       ) : (
         <div className="promo">Institut Mey Beauty · Réservation en ligne 24h/24</div>
       )}
-      <a href="#cart" className="topbar-link">
+      <a href="/panier" className="topbar-link">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path d="M6 6h15l-1.5 9h-12z" />
           <circle cx="9" cy="20" r="1.5" />

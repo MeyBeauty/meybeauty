@@ -13091,3 +13091,80 @@ a { text-decoration: none; color: inherit; }
   .cat-split-left .cat-split-content { left: 18px; bottom: 18px; max-width: 75%; }
   .cat-split-right .cat-split-content { left: 18px; right: auto; bottom: 18px; max-width: 75%; }
 }
+
+/* ============================================================
+   COOKIES — carte flottante moderne + bottom sheet
+   ============================================================ */
+.ck-card {
+  position: fixed; left: 24px; bottom: 24px; z-index: 10000;
+  width: 440px; max-width: calc(100vw - 32px);
+  display: flex; gap: 18px; align-items: flex-start;
+  padding: 22px 24px 18px;
+  background: rgba(253, 248, 243, .92);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid rgba(196, 163, 90, .35);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px -12px rgba(82, 58, 40, .28), 0 2px 0 rgba(255,255,255,.7) inset;
+  animation: ck-in .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes ck-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+.ck-cookie { width: 64px; height: 64px; flex-shrink: 0; filter: drop-shadow(0 6px 10px rgba(107, 70, 48, .25)); animation: ck-float 4s ease-in-out infinite; }
+@keyframes ck-float { 50% { transform: translateY(-4px) rotate(-4deg); } }
+.ck-body { flex: 1; min-width: 0; }
+.ck-body h3 { margin: 2px 0 6px; font-family: 'Cormorant Garamond', serif; font-size: 25px; font-weight: 600; color: #523A28; line-height: 1.1; }
+.ck-body p { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: #6E5B4E; }
+.ck-body p a { color: #523A28; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ck-actions { display: flex; gap: 10px; }
+.ck-btn {
+  font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  padding: 12px 22px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer;
+  transition: transform .15s, background .2s, border-color .2s, box-shadow .2s; white-space: nowrap;
+}
+.ck-btn:active { transform: scale(.97); }
+.ck-btn.solid { background: linear-gradient(135deg, #6B4A33, #523A28); color: #FDF8F3; box-shadow: 0 8px 18px -6px rgba(82, 58, 40, .55); }
+.ck-btn.solid:hover { box-shadow: 0 10px 22px -6px rgba(82, 58, 40, .7); }
+.ck-btn.ghost { background: transparent; color: #523A28; border-color: rgba(82, 58, 40, .3); }
+.ck-btn.ghost:hover { border-color: #523A28; }
+.ck-btn.soft { background: #F0E3D6; color: #523A28; }
+.ck-btn.soft:hover { background: #E8D7C6; }
+.ck-actions .ck-btn { flex: 1; }
+.ck-custom { display: block; margin: 12px auto 0; background: none; border: 0; padding: 4px; font: inherit; font-size: 12px; color: #8A7563; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.ck-custom:hover { color: #523A28; }
+
+.ck-overlay { position: fixed; inset: 0; z-index: 10001; background: rgba(46, 32, 22, .5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 20px; animation: ck-fade .3s both; }
+@keyframes ck-fade { from { opacity: 0; } }
+.ck-sheet { position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: #FDF8F3; border-radius: 28px; padding: 28px; box-shadow: 0 40px 90px -20px rgba(30, 18, 10, .5); animation: ck-in .45s cubic-bezier(.2,.8,.2,1) both; }
+.ck-grab { display: none; }
+.ck-sheet-head { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
+.ck-sheet-head .ck-cookie { width: 56px; height: 56px; }
+.ck-sheet-head h2 { margin: 0 0 2px; font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: #523A28; }
+.ck-sheet-head p { margin: 0; font-size: 13px; color: #8A7563; }
+.ck-x { margin-left: auto; align-self: flex-start; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #F0E3D6; color: #523A28; font-size: 22px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+.ck-list { background: #fff; border-radius: 20px; border: 1px solid #EFE2D5; overflow: hidden; }
+.ck-row { display: flex; align-items: center; gap: 16px; padding: 16px 18px; }
+.ck-row + .ck-row { border-top: 1px solid #F3E9DE; }
+.ck-row-txt { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.ck-row-txt strong { font-size: 14px; color: #523A28; }
+.ck-row-txt span { font-size: 12.5px; line-height: 1.5; color: #8A7563; }
+.ck-on-tag { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #6E8F62; background: #EAF1E5; padding: 5px 10px; border-radius: 999px; }
+.ck-switch { position: relative; width: 48px; height: 28px; border-radius: 999px; border: 0; background: #DCCBBB; cursor: pointer; flex-shrink: 0; transition: background .25s; }
+.ck-switch i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.ck-switch.on { background: #523A28; }
+.ck-switch.on i { transform: translateX(20px); }
+.ck-sheet-actions { display: flex; gap: 10px; margin-top: 20px; }
+.ck-sheet-actions .ck-btn { flex: 1; padding-left: 10px; padding-right: 10px; }
+
+.inline-link-btn { background: none; border: 0; padding: 0; font: inherit; color: #523A28; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .ck-card { left: 10px; right: 10px; bottom: 10px; width: auto; max-width: none; padding: 18px 18px 14px; gap: 14px; border-radius: 22px; }
+  .ck-cookie { width: 52px; height: 52px; }
+  .ck-body h3 { font-size: 22px; }
+  .ck-overlay { align-items: flex-end; padding: 0; }
+  .ck-sheet { max-width: none; border-radius: 28px 28px 0 0; padding: 12px 18px max(20px, env(safe-area-inset-bottom)); max-height: 92vh; animation: ck-up .4s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes ck-up { from { transform: translateY(100%); } }
+  .ck-grab { display: block; width: 44px; height: 4px; border-radius: 4px; background: #DCCBBB; margin: 0 auto 16px; }
+  .ck-sheet-actions { flex-direction: column-reverse; }
+}
+@media (max-width: 380px) { .ck-card { flex-direction: column; } .ck-cookie { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .ck-card, .ck-sheet, .ck-overlay, .ck-cookie { animation: none; } }

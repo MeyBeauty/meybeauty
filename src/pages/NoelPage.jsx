@@ -58,7 +58,7 @@ export default function NoelPage() {
         title="Rituels de Noël : soins visage, corps et cadeaux à Viry-Châtillon"
         description="Les Rituels de Noël Mey Beauty, édition limitée dès 95 €. Soin visage anti-âge, drainage, massage, avec crème LPG, bougie ou coffret offert. Institut à Viry-Châtillon (91)."
         keywords="rituel de noël, offre noël institut beauté, cadeau noël soin visage, coffret soin Viry-Châtillon, idée cadeau massage Essonne, soin LPG noël"
-        url="https://meybeauty.fr/#rituels-de-noel-mey-beauty"
+        url="https://meybeauty.fr/rituels-de-noel"
         structuredData={schema}
       />
       <main className="noelp" id="rituels-noel-page">
@@ -138,7 +138,7 @@ export default function NoelPage() {
           </p>
           <div className="noelp-end-actions">
             <a className="noel-cta noel-cta-dark" href={NOEL_PLANITY} target="_blank" rel="noreferrer">Réserver sur Planity</a>
-            <a className="noel-cta noel-cta-line" href="#contact">Nous contacter</a>
+            <a className="noel-cta noel-cta-line" href="/contact">Nous contacter</a>
           </div>
         </section>
       </main>

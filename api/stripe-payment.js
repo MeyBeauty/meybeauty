@@ -12,7 +12,7 @@ const createPaymentIntentSchema = z.object({
 
 const getReturnUrl = () => {
   const siteUrl = process.env.PUBLIC_SITE_URL || process.env.SITE_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'http://localhost:5173');
-  return `${siteUrl.replace(/\/$/, '')}/cart`;
+  return `${siteUrl.replace(/\/$/, '')}/panier`;
 };
 
 const getUserFriendlyError = (stripeError) => ({

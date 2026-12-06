@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext.jsx';
+import { navigate } from '../router.js';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,7 +27,7 @@ export default function Navbar() {
 
   const submitSearch = () => {
     const q = (searchValue || '').trim();
-    window.location.hash = q ? `#shop?search=${encodeURIComponent(q)}` : '#shop';
+    navigate(q ? `/boutique?search=${encodeURIComponent(q)}` : '/boutique');
     setSearchOpen(false);
   };
 
@@ -64,7 +65,7 @@ export default function Navbar() {
 
       <aside className={`mobile-drawer${mobileOpen ? ' open' : ''}`} aria-hidden={!mobileOpen}>
         <div className="mobile-drawer-top">
-          <a href="#home" onClick={() => setMobileOpen(false)} aria-label="Aller à l’accueil">
+          <a href="/" onClick={() => setMobileOpen(false)} aria-label="Aller à l’accueil">
             <img src="/mey-beauty.png" alt="Mey Beauty" style={{ maxHeight: 36, width: 'auto' }} />
           </a>
           <button className="mobile-drawer-close" onClick={() => setMobileOpen(false)} aria-label="Fermer le menu">
@@ -72,28 +73,28 @@ export default function Navbar() {
           </button>
         </div>
         <ul className="mobile-drawer-links">
-          <li><a href="#home" onClick={() => setMobileOpen(false)}>Accueil</a></li>
-          <li><a href="#instituts" onClick={() => setMobileOpen(false)}>Nos Instituts</a></li>
-          <li><a href="#shop" onClick={() => setMobileOpen(false)}>Boutique</a></li>
-          <li><a href="#events" onClick={() => setMobileOpen(false)}>Evènements</a></li>
-          <li><a href="#blog" onClick={() => setMobileOpen(false)}>Blog</a></li>
-          <li><a href="#about" onClick={() => setMobileOpen(false)}>À Propos</a></li>
-          <li><a href="#contact" onClick={() => setMobileOpen(false)}>Contact</a></li>
+          <li><a href="/" onClick={() => setMobileOpen(false)}>Accueil</a></li>
+          <li><a href="/nos-instituts" onClick={() => setMobileOpen(false)}>Nos Instituts</a></li>
+          <li><a href="/boutique" onClick={() => setMobileOpen(false)}>Boutique</a></li>
+          <li><a href="/evenements" onClick={() => setMobileOpen(false)}>Evènements</a></li>
+          <li><a href="/blog" onClick={() => setMobileOpen(false)}>Blog</a></li>
+          <li><a href="/a-propos" onClick={() => setMobileOpen(false)}>À Propos</a></li>
+          <li><a href="/contact" onClick={() => setMobileOpen(false)}>Contact</a></li>
         </ul>
       </aside>
 
       <nav className={`nav${scrolled ? ' scrolled' : ''}`} id="mainNav">
-        <a className="nav-logo" href="#home" aria-label="Aller à l’accueil">
+        <a className="nav-logo" href="/" aria-label="Aller à l’accueil">
           <img src="/mey-beauty.png" alt="Mey Beauty" />
         </a>
         <ul className="nav-menu">
-          <li><a href="#home">Accueil</a></li>
-          <li><a href="#instituts">Nos Instituts</a></li>
-          <li><a href="#shop">Boutique</a></li>
-          <li><a href="#events">Evènements</a></li>
-          <li><a href="#blog">Blog</a></li>
-          <li><a href="#about">À Propos</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="/">Accueil</a></li>
+          <li><a href="/nos-instituts">Nos Instituts</a></li>
+          <li><a href="/boutique">Boutique</a></li>
+          <li><a href="/evenements">Evènements</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/a-propos">À Propos</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
         <div className="nav-actions">
           <button aria-label="Recherche" onClick={() => setSearchOpen(true)}>
@@ -106,7 +107,7 @@ export default function Navbar() {
             className="cart-btn"
             aria-label="Panier"
             onClick={() => {
-              window.location.hash = '#cart';
+              navigate('/panier');
             }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">

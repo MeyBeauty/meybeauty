@@ -13,6 +13,12 @@
   status = 200
 
 # Security Headers with CSP for Stripe
+# SPA fallback : toutes les routes internes servent index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

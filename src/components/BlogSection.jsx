@@ -31,7 +31,7 @@ export default function BlogSection() {
             <div className="blog-date">{p.dateLabel || p.date}</div>
             <h3 className="blog-title">{p.title}</h3>
             <p className="blog-excerpt">{p.excerpt}</p>
-            <a href={`#blog-detail?id=${encodeURIComponent(p.id)}`} className="btn-read-more">Lire Plus</a>
+            <a href={`/blog?id=${encodeURIComponent(p.id)}`} className="btn-read-more">Lire Plus</a>
           </div>
         ))}
       </div>

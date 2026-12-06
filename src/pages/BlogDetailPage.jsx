@@ -2,21 +2,22 @@ import { User } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useBlog } from '../context/BlogContext.jsx';
 import SEO, { generateArticleSchema } from '../components/SEO.jsx';
-import { parseSlugFromHash, generateSlug, buildPostUrl } from '../utils/slug.js';
+import { parseSlugFromLocation, generateSlug, buildPostUrl } from '../utils/slug.js';
+import { navigate } from '../router.js';
 
-function parsePostIdentifierFromHash(hash) {
-  return parseSlugFromHash(hash);
+function parsePostIdentifier() {
+  return parseSlugFromLocation();
 }
 
 export default function BlogDetailPage() {
   const { getPostById, getPostBySlug, posts, loading } = useBlog();
-  const [identifier, setIdentifier] = useState(() => parsePostIdentifierFromHash(window.location.hash || ''));
+  const [identifier, setIdentifier] = useState(() => parsePostIdentifier());
   const [query, setQuery] = useState('');
 
   useEffect(() => {
-    const onHash = () => setIdentifier(parsePostIdentifierFromHash(window.location.hash || ''));
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const onNav = () => setIdentifier(parsePostIdentifier());
+    window.addEventListener('popstate', onNav);
+    return () => window.removeEventListener('popstate', onNav);
   }, []);
 
   // Debug logging
@@ -54,7 +55,7 @@ export default function BlogDetailPage() {
 
   const onSubmitSearch = () => {
     const q = String(query || '').trim();
-    window.location.hash = q ? `#blog?search=${encodeURIComponent(q)}` : '#blog';
+    navigate(q ? `/blog?search=${encodeURIComponent(q)}` : '/blog');
   };
 
   const structuredData = post ? generateArticleSchema(post) : null;
@@ -67,15 +68,16 @@ export default function BlogDetailPage() {
         keywords={`${post?.category || 'blog'}, beauté, soins, Mey Beauty`}
         image={hero}
         type="article"
+        url={`https://meybeauty.fr/blog/${post?.slug || post?.id || ''}`}
         structuredData={structuredData}
       />
       <main className="blog-detail-page">
       <section className="page-hero-banner" aria-label="Bannière">
         <h1>{post?.title || 'Article'}</h1>
         <div className="breadcrumb">
-          <a href="#home">Accueil</a>
+          <a href="/">Accueil</a>
           <span>/</span>
-          <a href="#blog">Blog</a>
+          <a href="/blog">Blog</a>
           <span>/</span>
           <span>{post?.title || 'Article'}</span>
         </div>
@@ -132,7 +134,7 @@ export default function BlogDetailPage() {
               <p>
                 Cet article n’existe pas ou a été retiré.
                 <br />
-                <a href="#blog">Retour au blog</a>
+                <a href="/blog">Retour au blog</a>
               </p>
             </div>
           )}

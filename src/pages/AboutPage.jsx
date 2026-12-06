@@ -127,12 +127,13 @@ export default function AboutPage() {
         title="À Propos - Mey Beauty | Institut Beauté Viry-Châtillon (91)"
         description="Découvrez Mey Beauty, institut d'esthétique à Viry-Châtillon, Essonne (91). Équipe d'experts en soins visage, minceur, épilation, beauté du regard et onglerie. Votre beauté en Ile-de-France."
         keywords="institut esthétique Viry-Châtillon, Mey Beauty Essonne 91, équipe beauté IDF, experts soins visage Ile-de-France, salon esthétique Viry, institut bien-être 91"
+        url="https://meybeauty.fr/a-propos"
       />
       <main className="about-page">
       <section className="about-hero" aria-label="À propos de Mey Beauty">
         <h1>À propos</h1>
         <div className="about-breadcrumb">
-          <a href="#home">Accueil</a>
+          <a href="/">Accueil</a>
           <span>/</span>
           <span>À propos</span>
         </div>
@@ -204,7 +205,7 @@ export default function AboutPage() {
     </div>
 
     <div className="about-cta-row">
-      <a className="btn-cta" href="#contact">Réserver maintenant</a>
+      <a className="btn-cta" href="/contact">Réserver maintenant</a>
       <div className="about-contact">
         <div className="about-contact-icon" aria-hidden="true">
           <PhoneCall size={18} />
@@ -239,7 +240,7 @@ export default function AboutPage() {
               <div className="ni-salon-meta">
                 <div className="ni-salon-meta-item">
                   <MapPin size={16} aria-hidden="true" />
-                  <span>6 Place des Martyrs de Châteaubriand, 91170 Viry‑Châtillon</span>
+                  <span>6 Place des Martyrs de Châteaubriant, 91170 Viry‑Châtillon</span>
                 </div>
                 <div className="ni-salon-meta-item">
                   <Clock size={16} aria-hidden="true" />
@@ -350,7 +351,7 @@ export default function AboutPage() {
           épilation, beauté du regard, onglerie et blanchiment dentaire esthétique. Réservation possible 24h/24
           avec confirmation immédiate.
         </p>
-        <a className="about-outline-btn" href="#about-services">Découvrir nos services</a>
+        <a className="about-outline-btn" href="/a-propos#about-services">Découvrir nos services</a>
 
         <div className="about-stats" aria-label="Chiffres clés">
           <div className="about-stat">
@@ -393,7 +394,7 @@ export default function AboutPage() {
       </section>
 
       <section className="about-footer" aria-label="Retour">
-        <a href="#home" className="about-back">Retour à l’accueil</a>
+        <a href="/" className="about-back">Retour à l’accueil</a>
       </section>
     </main>
     </>

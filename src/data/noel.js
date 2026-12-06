@@ -67,6 +67,7 @@ export const RITUELS = [
   },
 ];
 
-export const NOEL_HASH = '#rituels-de-noel-mey-beauty';
+export const NOEL_HASH = '/rituels-de-noel';
+export const NOEL_PATH = '/rituels-de-noel';
 export const SANTA_IMG = '/pere-noel.png';
 export const NOEL_ACTIVE = new Date() < new Date('2027-02-01T00:00:00');

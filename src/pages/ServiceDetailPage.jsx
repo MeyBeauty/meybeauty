@@ -381,7 +381,7 @@ export default function ServiceDetailPage({ slug }) {
     className: `cat-item ${CAT_CLASS[o.slug] || 'cat-1'}`,
     kicker: o.kicker,
     title: o.title,
-    href: `#service/${o.slug}`,
+    href: `/service/${o.slug}`,
     video: o.video,
     image: o.image,
     imageOnly: !o.video,
@@ -392,12 +392,13 @@ export default function ServiceDetailPage({ slug }) {
       <SEO
         title={`${service.title} · Mey Beauty | Institut Viry-Châtillon (91)`}
         description={service.intro}
+        url={`https://meybeauty.fr/service/${service.slug}`}
       />
       <main className="service-detail-page" style={{ background: 'var(--nude-light)', minHeight: '100vh' }}>
         <section className="about-hero" aria-label={service.title}>
           <h1><TitleWithBreaks text={service.title} /></h1>
           <div className="about-breadcrumb">
-            <a href="#home">Accueil</a>
+            <a href="/">Accueil</a>
             <span>/</span>
             <span>{service.kicker}</span>
           </div>
@@ -495,7 +496,7 @@ export default function ServiceDetailPage({ slug }) {
           <h2 className="sd-h2 sd-center">Autres prestations</h2>
           <CategoryGrid items={discover} className="cat-grid others-grid" />
           <div className="sd-others-cta">
-            <a href="#instituts" className="btn-rdv">
+            <a href="/nos-instituts" className="btn-rdv">
               Voir toutes nos prestations <ArrowRight size={18} strokeWidth={1.5} />
             </a>
           </div>
@@ -528,7 +529,7 @@ export default function ServiceDetailPage({ slug }) {
             <Calendar size={18} strokeWidth={1.5} /> Réserver
           </button>
           <div className="sd-final-back">
-            <a href="#home">
+            <a href="/">
               <ArrowLeft size={16} strokeWidth={1.5} /> Retour à l’accueil
             </a>
           </div>

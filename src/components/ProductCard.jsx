@@ -8,6 +8,7 @@ import { formatPriceEUR } from '../data/products.js';
 import { useCart } from '../context/CartContext.jsx';
 import { useCatalog } from '../context/CatalogContext.jsx';
 import { useWishlist } from '../context/WishlistContext.jsx';
+import { navigate } from '../router.js';
 import LazyImage from './LazyImage.jsx';
 import { Percent, Heart } from 'lucide-react';
 
@@ -61,7 +62,7 @@ export default function ProductCard({
       onClick(product);
     } else {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      window.location.hash = `#product?id=${encodeURIComponent(product.id)}`;
+      navigate(`/produit?id=${encodeURIComponent(product.id)}`);
     }
   };
 

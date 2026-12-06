@@ -1,5 +1,5 @@
 // Service Worker pour Mey Beauty - Cache et Performance
-const CACHE_NAME = 'meybeauty-v5';
+const CACHE_NAME = 'meybeauty-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
