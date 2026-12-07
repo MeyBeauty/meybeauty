@@ -33,7 +33,16 @@ export function CardPaymentForm({ amount, isProcessing, setIsProcessing, setErro
   const [loadTimeout, setLoadTimeout] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoadTimeout(true), 12000);
+    const t = setTimeout(() => {
+      setLoadTimeout(true);
+      const hasScript = !!document.querySelector('script[src*="js.stripe.com"]');
+      const winStripe = typeof window.Stripe !== 'undefined';
+      console.error('[Stripe] Formulaire non prêt après 12s', {
+        cle: STRIPE_PK ? STRIPE_PK.slice(0, 8) + '...' : 'ABSENTE',
+        scriptCharge: hasScript,
+        windowStripe: winStripe,
+      });
+    }, 12000);
     return () => clearTimeout(t);
   }, []);
 
@@ -165,7 +174,7 @@ export function CardPaymentForm({ amount, isProcessing, setIsProcessing, setErro
         {!isReady && (
           <div style={{ fontSize: '13px', color: loadTimeout ? '#b91c1c' : '#8B7355', marginBottom: '12px' }}>
             {loadTimeout
-              ? 'Le formulaire de paiement ne charge pas. Vérifiez votre connexion ou désactivez votre bloqueur de publicité, puis réessayez.'
+              ? `Le formulaire de paiement ne charge pas. Vérifiez votre connexion ou désactivez votre bloqueur de publicité, puis réessayez. (${typeof window !== 'undefined' && typeof window.Stripe !== 'undefined' ? 'INIT_STRIPE' : 'SCRIPT_BLOQUE'})`
               : 'Chargement du formulaire...'}
           </div>
         )}
