@@ -9,6 +9,7 @@ import {
   FileText,
   User,
   Eye,
+  EyeOff,
   Pencil,
   Trash2,
   Sun,
@@ -609,6 +610,7 @@ function AdminAuth({ onReady }) {
   const [mode, setMode] = useState('loading');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -640,7 +642,18 @@ function AdminAuth({ onReady }) {
     try {
       await signInWithEmailAndPassword(auth, e, password);
     } catch (err) {
-      setError(err?.message || 'Connexion impossible');
+      const code = err?.code || '';
+      if (['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'].includes(code)) {
+        setError('Email ou mot de passe incorrect.');
+      } else if (code === 'auth/too-many-requests') {
+        setError('Trop de tentatives. Réessayez dans quelques minutes.');
+      } else if (code === 'auth/invalid-email') {
+        setError('Adresse email invalide.');
+      } else if (code === 'auth/network-request-failed') {
+        setError('Problème de connexion réseau. Réessayez.');
+      } else {
+        setError('Connexion impossible. Vérifiez vos identifiants.');
+      }
     }
   };
 
@@ -684,15 +697,25 @@ function AdminAuth({ onReady }) {
           </div>
           <div className="admin-form-group admin-form-full">
             <label>Mot de passe</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              autoComplete="current-password"
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') doLogin();
-              }}
-            />
+            <div className="admin-password-wrap">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') doLogin();
+                }}
+              />
+              <button
+                type="button"
+                className="admin-password-toggle"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+              >
+                {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
+            </div>
           </div>
         </div>
 

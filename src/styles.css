@@ -6566,6 +6566,35 @@ a { text-decoration: none; color: inherit; }
 
 .admin-page .admin-form-group textarea { resize: vertical; }
 
+.admin-page .admin-password-wrap {
+  position: relative;
+  display: flex;
+}
+
+.admin-page .admin-password-wrap input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.admin-page .admin-password-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  color: color-mix(in srgb, var(--admin-text) 55%, transparent);
+  cursor: pointer;
+  padding: 0;
+}
+
+.admin-page .admin-password-toggle:hover { color: var(--admin-text); }
+
 @media (max-width: 980px) {
   .admin-page .admin-container { grid-template-columns: 1fr; }
   .admin-page .admin-sidebar {
